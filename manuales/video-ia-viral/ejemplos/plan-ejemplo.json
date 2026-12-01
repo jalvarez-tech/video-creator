@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "proyecto": "000",
+  "plantilla": "A",
+  "idea": "El agente inmobiliario como tiburón: un arquetipo con cabeza de tiburón recorre los clichés del mercado que cualquiera que haya buscado piso reconoce.",
+  "gancho": "0-3 s: contrapicado desde el público de una feria inmobiliaria; el tiburón trajeado abre los brazos bajo una pancarta «OPORTUNIDAD ÚNICA» y la música entra a pleno volumen en el fotograma 0.",
+  "remate": "Último plano: la oficina de la inmobiliaria es un acuario lleno de tiburones en traje. Antes, en el drop, la entrega de llaves con el tiburón ya marchándose.",
+  "formato": { "ancho": 1080, "alto": 1080, "fps": 30 },
+  "tempo": { "bpm": 160, "tiemposPorPlano": 8, "golpe": 0 },
+  "audio": {
+    "tipo": "musica",
+    "pista": "",
+    "licencia": "por elegir: biblioteca de audio de la plataforma o pista con licencia",
+    "voz": ""
+  },
+  "personajes": [
+    {
+      "id": "tiburon",
+      "descripcion": "realistic shark head on a human adult body (grey-blue skin, small black eyes, a row of visible teeth in a fixed grin), shiny navy suit, gold tie, oversized gold wristwatch, a pin with a cartoon shark-smile logo on the lapel",
+      "referencia": "",
+      "ficticio": true
+    },
+    {
+      "id": "compradores",
+      "descripcion": "a young couple in casual clothes (she: denim jacket, he: grey hoodie), ordinary, hopeful, slightly overwhelmed",
+      "referencia": "",
+      "ficticio": true
+    }
+  ],
+  "planos": [
+    {
+      "id": "p01", "dur": 90,
+      "encuadre": "contrapicado desde el público, cámara en mano, móviles en primer término",
+      "accion": "abre los brazos y sonríe con todos los dientes",
+      "personajes": ["tiburon"],
+      "textoEnImagen": ["OPORTUNIDAD ÚNICA"],
+      "textoRevisado": false,
+      "promptImagen": "Handheld low-angle photo from inside a crowd at an indoor real-estate fair, daytime. On a small stage under a white banner reading \"OPORTUNIDAD ÚNICA\" in bold black capitals, a man with a realistic shark head (grey-blue skin, fixed toothy grin), shiny navy suit and gold tie spreads his arms. Stacks of brochures with a cartoon shark-smile logo, raised smartphones in the foreground. Documentary photo, natural light, light grain, square 1:1.",
+      "promptVideo": "The shark-headed salesman spreads his arms wider and nods to the crowd; handheld camera sways slightly; phones in the foreground keep recording. Minimal motion, keep the banner text sharp.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Gancho: absurdo (cabeza de tiburón) + contexto reconocible (feria) + lema legible en el fotograma 0."
+    },
+    {
+      "id": "p02", "dur": 90,
+      "encuadre": "plano general de un piso diminuto, gran angular extremo",
+      "accion": "se agacha en una esquina con una cámara para que el cuarto parezca enorme",
+      "personajes": ["tiburon"],
+      "textoEnImagen": [],
+      "textoRevisado": false,
+      "promptImagen": "Wide shot of a tiny, cramped studio apartment; the shark-headed salesman in a navy suit crouches in the corner holding a camera with an ultra-wide lens to make the room look huge. Fluorescent light, 2000s amateur photo look, square 1:1.",
+      "promptVideo": "He shifts lower into the corner and takes the photo; flash fires once. Static camera.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Cliché 1: la foto con gran angular que agranda el piso."
+    },
+    {
+      "id": "p03", "dur": 90,
+      "encuadre": "plano medio en un balcón estrecho",
+      "accion": "señala orgulloso la «vista»: una pared de ladrillo con un póster del mar pegado",
+      "personajes": ["tiburon", "compradores"],
+      "textoEnImagen": ["VISTA AL MAR*"],
+      "textoRevisado": false,
+      "promptImagen": "Medium shot on a narrow apartment balcony. The shark-headed salesman proudly points at the view: a brick wall two meters away with a faded sea poster taped to it. A young couple looks confused. A small printed sign on the railing reads \"VISTA AL MAR*\". Overcast daylight, photojournalism look, square 1:1.",
+      "promptVideo": "He sweeps his arm toward the poster; the couple exchange a look. Slow push-in.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Cliché 2: la vista prometida; el asterisco es el chiste que se lee en 1 s."
+    },
+    {
+      "id": "p04", "dur": 90,
+      "encuadre": "interior de coche de lujo, desde el asiento del copiloto",
+      "accion": "habla por dos móviles a la vez mientras conduce con la rodilla",
+      "personajes": ["tiburon"],
+      "textoEnImagen": [],
+      "textoRevisado": false,
+      "promptImagen": "Interior of an expensive sports car seen from the passenger seat: the shark-headed salesman talks on two phones at once, one in each hand, steering with his knee, gold watch flashing. City traffic outside, afternoon light, smartphone video look, square 1:1.",
+      "promptVideo": "He switches from one phone to the other mid-sentence; city lights slide past the window. Handheld.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Cliché 3: el agente siempre al teléfono; ritmo y estatus."
+    },
+    {
+      "id": "p05", "dur": 90,
+      "encuadre": "plano cenital de una mesa de firma",
+      "accion": "el comprador lee con lupa una letra pequeña que ocupa media hoja",
+      "personajes": ["tiburon", "compradores"],
+      "textoEnImagen": ["LETRA PEQUEÑA"],
+      "textoRevisado": false,
+      "promptImagen": "Top-down shot of a signing table: a contract where the bottom half is a dense block of tiny text headed \"LETRA PEQUEÑA\"; the young man reads it with a magnifying glass while a shark-skinned hand in a navy sleeve slides a gold pen toward him. Office light, square 1:1.",
+      "promptVideo": "The pen slides closer; the magnifying glass trembles over the tiny text. Static camera.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Cliché 4: la letra pequeña, hecha objeto."
+    },
+    {
+      "id": "p06", "dur": 90,
+      "encuadre": "plano general nocturno de un edificio nuevo",
+      "accion": "todas las ventanas apagadas bajo una lona enorme",
+      "personajes": [],
+      "textoEnImagen": ["ÚLTIMAS UNIDADES"],
+      "textoRevisado": false,
+      "promptImagen": "Night wide shot of a brand-new apartment tower with every single window dark, a huge banner on the facade reading \"ÚLTIMAS UNIDADES\". Empty street, sodium lights, documentary look, square 1:1.",
+      "promptVideo": "Very slow push-in toward the banner; a single streetlight flickers. No people.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Cliché 5: «últimas unidades» en un edificio vacío."
+    },
+    {
+      "id": "p07", "dur": 90,
+      "encuadre": "plano medio en una sala de ventas, la maqueta en primer término",
+      "accion": "presenta una maqueta con piscina y palmeras; por la ventana, el solar real con un charco",
+      "personajes": ["tiburon", "compradores"],
+      "textoEnImagen": [],
+      "textoRevisado": false,
+      "promptImagen": "Sales office: in the foreground a glossy architectural model with a pool and palm trees; the shark-headed salesman presents it to the couple. Through the window behind them, the real plot: a muddy empty lot with one puddle and a rusty fence. Bright showroom light, square 1:1.",
+      "promptVideo": "He circles the model with his hand; the couple glance at the window. Slow lateral move.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Cliché 6: la maqueta contra la realidad, en el mismo encuadre."
+    },
+    {
+      "id": "p08", "dur": 90,
+      "encuadre": "plano medio en una cocina de jornada de puertas abiertas",
+      "accion": "galletas recién horneadas y ambientador; el tiburón olfatea a los visitantes",
+      "personajes": ["tiburon"],
+      "textoEnImagen": [],
+      "textoRevisado": false,
+      "promptImagen": "Open-house kitchen staged with a tray of fresh cookies and an air freshener; the shark-headed salesman leans toward a visitor and sniffs the air, eyes half closed. Warm light, lifestyle photo look, square 1:1.",
+      "promptVideo": "He takes a long sniff toward the visitor and smiles wider. Static camera.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Cliché 7: el truco de las galletas, con el giro animal (huele la presa)."
+    },
+    {
+      "id": "p09", "dur": 45,
+      "encuadre": "primer plano de un cartel en un escaparate",
+      "accion": "una mano con reloj dorado da la vuelta al cartel",
+      "personajes": ["tiburon"],
+      "textoEnImagen": ["PRECIO: CONSULTAR"],
+      "textoRevisado": false,
+      "promptImagen": "Close-up of a real-estate shop window sign reading \"PRECIO: CONSULTAR\"; a hand with a big gold watch is about to flip it. Street reflections on the glass, square 1:1.",
+      "promptVideo": "The hand flips the sign quickly. Static camera.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Puente de la música (4 tiempos): plano corto y legible."
+    },
+    {
+      "id": "p10", "dur": 45,
+      "encuadre": "plano detalle de unas manos contando billetes",
+      "accion": "cuenta un fajo de comisiones con aletas en lugar de dedos",
+      "personajes": ["tiburon"],
+      "textoEnImagen": [],
+      "textoRevisado": false,
+      "promptImagen": "Detail shot of grey shark-fin-like hands in navy suit sleeves counting a thick wad of banknotes over a desk, gold watch visible. Greenish office fluorescent, hidden-camera feel, square 1:1.",
+      "promptVideo": "Fast counting motion, notes flicking. Static camera.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Puente (4 tiempos): la comisión, justo antes del drop."
+    },
+    {
+      "id": "p11", "dur": 90,
+      "encuadre": "plano general en la puerta de un edificio",
+      "accion": "la pareja recibe las llaves sonriendo; el tiburón ya se va en el coche",
+      "personajes": ["tiburon", "compradores"],
+      "textoEnImagen": [],
+      "textoRevisado": false,
+      "promptImagen": "Wide shot at a building entrance: the young couple smile holding a set of keys; behind them the shark-headed salesman is already driving away in an expensive sports car, waving from the window. Golden hour, documentary look, square 1:1.",
+      "promptVideo": "The couple lift the keys; the car pulls away fast in the background. Handheld.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Drop de la música: la escena más fuerte cae en el corte del drop."
+    },
+    {
+      "id": "p12", "dur": 90,
+      "encuadre": "contrapicado en una gala de empresa",
+      "accion": "levanta un trofeo con forma de llave dorada",
+      "personajes": ["tiburon"],
+      "textoEnImagen": ["VENDEDOR DEL MES"],
+      "textoRevisado": false,
+      "promptImagen": "Low-angle shot at a corporate gala: the shark-headed salesman lifts a golden key-shaped trophy on stage; screen behind him reads \"VENDEDOR DEL MES\". Stage lights, confetti, event photo look, square 1:1.",
+      "promptVideo": "He raises the trophy higher; confetti falls. Slight push-in.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Victoria del arquetipo antes del remate."
+    },
+    {
+      "id": "p13", "dur": 90,
+      "encuadre": "plano general de la oficina a través del cristal",
+      "accion": "la oficina es un acuario: tiburones en traje nadan entre las mesas",
+      "personajes": ["tiburon"],
+      "textoEnImagen": [],
+      "textoRevisado": false,
+      "promptImagen": "Wide shot through a glass wall into a real-estate office that is entirely underwater like an aquarium: several shark-headed agents in suits float between desks and phones, bubbles rising, blue light. Surreal but photographic, square 1:1.",
+      "promptVideo": "The sharks glide slowly between the desks; one turns and grins at the camera. Static camera.",
+      "clip": "", "desde": 0, "zoom": [1, 1.02],
+      "reason": "Remate: el cliché se vuelve literal (la oficina como pecera)."
+    }
+  ],
+  "firma": { "texto": "hecho por <tu canal>", "dur": 36 },
+  "pie": {
+    "texto": "Así se vende un piso… 🦈",
+    "cta": "¿Cuál te ha pasado a ti? Te leo en comentarios.",
+    "etiquetaIA": true
+  },
+  "cautelas": {
+    "personasReales": false,
+    "marcasReales": [],
+    "obraAjena": "",
+    "musicaConLicencia": false
+  }
+}
