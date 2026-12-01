@@ -14,7 +14,11 @@ description: >-
   instrucción dice EXPLÍCITAMENTE «con heygen», «con hyperframes» o «en HTML»,
   NO es este skill: `heygen-motion-graphics` + `motor-hyperframes`. Úsalo
   cuando haya que diseñar, animar o revisar un gráfico, título, contador,
-  transición, lower-third, logo o CTA en vídeo.
+  transición, lower-third, logo o CTA en vídeo. Incluye las ESCENAS 3D con
+  three.js (`motor/escena3d/` + `<Pista3D>`, guía en escenas-3d.md): maqueta
+  de arquitectura, producto, despiece o datos con volumen, con luz de estudio,
+  cámara de cine y postproceso; disparadores «motion 3D», «en 3D», «three.js»,
+  «maqueta 3D», «vista explotada», «anuncio 3D de un producto».
 metadata:
   type: reference
 ---
@@ -24,7 +28,7 @@ metadata:
 > **Principio maestro.** El **DISEÑO** decide *qué* se ve · la **ANIMACIÓN** decide *cuándo y cómo* aparece · el **SONIDO** decide *qué se siente* · la **NARRATIVA** decide *por qué* existe cada elemento.
 > No añadas una animación porque hay un corte, un texto o un dato. Antes de añadir cualquier recurso responde: **¿qué función narrativa cumple? ¿cuál es el frame más importante? ¿la escena mejora de verdad con esto?** Si no hay respuesta clara, no lo pongas. **Ante la duda, simplifica.**
 
-**Cuándo se usa (disparadores):** "motion graphics", "animación", "animar", "gráfico en pantalla", "título", "lower third", "contador", "transición", "logo reveal", "spring", "easing", "timing", "coreografía", "cinético", "subrayar", "subrayado", "rodear una palabra", "flecha", "partículas", "confeti", "3D", "voltear tarjeta", "glitch", "gráfica de barras", "catálogo de gráficos", "qué gráficos tengo". Si la instrucción no nombra otro motor, es este skill (Remotion); solo «con heygen», «con hyperframes», «en HTML» o «en el segundo motor» mandan a `heygen-motion-graphics` (el recetario) y `motor-hyperframes` (el contrato, las puertas y la marca).
+**Cuándo se usa (disparadores):** "motion graphics", "animación", "animar", "gráfico en pantalla", "título", "lower third", "contador", "transición", "logo reveal", "spring", "easing", "timing", "coreografía", "cinético", "subrayar", "subrayado", "rodear una palabra", "flecha", "partículas", "confeti", "3D", "motion 3D", "three.js", "maqueta 3D", "vista explotada", "voltear tarjeta", "glitch", "gráfica de barras", "catálogo de gráficos", "qué gráficos tengo". Si la instrucción no nombra otro motor, es este skill (Remotion); solo «con heygen», «con hyperframes», «en HTML» o «en el segundo motor» mandan a `heygen-motion-graphics` (el recetario) y `motor-hyperframes` (el contrato, las puertas y la marca).
 
 Motor: `remotion/src/motor/` — tokens en `remotion/src/motor/motion.ts` · tema de las plantillas en `remotion/src/motor/theme.ts` · formatos en `remotion/src/motor/presets.ts` · ejemplos de referencia del producto: `remotion/src/motor/demos/GraficosDemo.tsx` + `remotion/src/motor/demos/graficos-demo.ts` (plan de 5 tomas · 9:16 · 25 fps · 300 f, el repertorio corto sobre un avatar), `remotion/src/motor/demos/PlanDemo.tsx` + `remotion/src/motor/demos/plan-demo.ts` (la gramática entera: cuatro moldes, tres ejes, piel, envolturas y `tras()`) y la comp `Catalogo` (cada pieza animándose con su ficha). Los tres se abren en el Studio (`npm run dev` en `remotion/`).
 
@@ -58,6 +62,8 @@ Seis cosas que hay que saber antes de tocarla, y las seis están medidas, no sup
 La verdad contra la que se calibra la genera [`medir-anchos.mjs`](scripts/medir-anchos.mjs), que recorre como datos los planes de `motor/demos/` (`graficos-demo`, `plan-demo`, `noticia-demo`) y, si existen, los `noticia-NNN.ts` de tus proyectos, y mide sus líneas en el mismo Chrome. **Es la regresión de R09**: vuelve a correrlo si tocas una marca, un peso o la tabla, y mira la línea `cortas` de su salida — tiene que seguir siendo **0**. Una estimación por debajo del ancho real es la única forma en que esta regla publica un titular cortado.
 
 Y para que `cortas: 0` signifique algo, el arnés **lee** `T` y `TXT` en vez de copiarlos, y resuelve el cuerpo como lo resuelve el intérprete. Antes copiaba a mano familia, peso, tracking y cuerpo: si mañana `T.titular.fontWeight` pasaba de 700 a 800, el arnés medía la verdad a 700, el error salía ~0 y `cortas` seguía diciendo 0 con el vídeo cortándose. Un arnés que no puede fallar no es un arnés.
+
+🧊 **Escenas 3D (three.js)** — `remotion/src/motor/escena3d/`: una escena es CÓDIGO determinista (`crear(THREE, ctx)` + `pintar(t)`) en `escena3d-NNN.ts`, montada con `<Pista3D escena={…} />`. El motor pone luz de estudio, cámara por claves con foco, texturas procedurales, partículas, texto 3D con la Inter empaquetada, rótulos 2D anclados a piezas y un postproceso de cine (desenfoque de movimiento, AO, bokeh, efecto maqueta, resplandor, tone mapping, grano). **Guía, seis reglas de dirección de arte y referencia del `ctx`: [escenas-3d.md](escenas-3d.md).** Demo: `Escena3DDemo` / `Escena3DDemoVertical` (maqueta de arquitectura). Puerta: el propio motor comprueba que `pintar(t)` es determinista al cargar; revisión: `node manuales/motion-graphics/scripts/hoja-3d.mjs <Comp> --escena <escena3d-NNN.ts>` (hoja de momentos, puntuación de 0 a 12, ≥ 10 para seguir). **Se renderiza con `--gl=angle`**, nunca puesto en `remotion.config.ts`. No es el `Tarjeta3D` del catálogo (eso es CSS 3D para voltear una tarjeta).
 
 🔗 **Sonido:** [`diseno-sonoro/SKILL.md`](../diseno-sonoro/SKILL.md) + [recetario por motion graphic](../diseno-sonoro/recetario-motion-graphics.md). · **Reglas operativas:** [reglas.md](../edicion-video/reglas.md) (R03 formato, R05 frames, **R08 fuera de la cara**). · **Teoría completa:** [referencia.md](referencia.md).
 

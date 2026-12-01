@@ -11,9 +11,11 @@
     "@remotion/media-parser": "4.0.509",
     "@remotion/paths": "4.0.509",
     "@remotion/shapes": "4.0.509",
+    "opentype.js": "2.0.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "remotion": "4.0.509"
+    "remotion": "4.0.509",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@remotion/bundler": "4.0.509",
@@ -21,6 +23,7 @@
     "@remotion/renderer": "4.0.509",
     "@types/node": "26.1.1",
     "@types/react": "19.2.7",
+    "@types/three": "0.187.0",
     "@types/web": "0.0.166",
     "esbuild": "0.28.1",
     "eslint": "9.19.0",
