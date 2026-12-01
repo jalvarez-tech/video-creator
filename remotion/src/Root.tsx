@@ -21,6 +21,9 @@ import { framesDelMedio } from "./motor/duracion";
 import { Catalogo, CATALOGO, PASO } from "./motor/graficos";
 import { tutorialYT, verticalSocial, feedCuadrado } from "./motor/presets";
 import { ComposicionesDelEstudio } from "./estudio";
+import { Escena3DDemo } from "./motor/demos/Escena3DDemo";
+import { escena3dDemo } from "./motor/demos/escena3d-demo";
+import { duracion3d } from "./motor/escena3d";
 
 /**
  * EL REGISTRO DE COMPOSICIONES — y el único sitio donde motor, marcas y
@@ -195,6 +198,30 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ marca: EJEMPLO }}
         durationInFrames={DURACION_SUBTITULOS_DEMO}
         fps={FPS_SUBTITULOS_DEMO}
+        width={1080}
+        height={1920}
+      />
+
+      {/* ── Escenas 3D (motor/escena3d/, three.js) ──
+          Una escena 3D es CÓDIGO determinista (`crear` + `pintar(t)`) que monta
+          <Pista3D>: luz de estudio, cámara de cine con foco, postproceso
+          (desenfoque de movimiento, AO, bokeh, resplandor, tone mapping) y
+          rótulos 2D anclados a piezas. La demo es una maqueta de arquitectura;
+          la misma escena en los dos formatos. Se renderizan con --gl=angle.
+          Manual: manuales/motion-graphics/escenas-3d.md */}
+      <Composition
+        id="Escena3DDemo"
+        component={Escena3DDemo}
+        durationInFrames={duracion3d(escena3dDemo, 30)}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Escena3DDemoVertical"
+        component={Escena3DDemo}
+        durationInFrames={duracion3d(escena3dDemo, 30)}
+        fps={30}
         width={1080}
         height={1920}
       />
