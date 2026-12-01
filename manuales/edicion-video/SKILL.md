@@ -41,6 +41,8 @@ Pexels (b-roll de archivo, lo que YA existe)               cortar silencios     
 
 > 📰 **Para montar un vídeo a partir de una NOTICIA** (formato editorial 9:16, voz en off sin avatar, papel beige + acento del canal), entra por **[video-noticias](../video-noticias/SKILL.md)**: trae su propio look, sus 7 beats y su capa declarativa (`TomaNoticia[]` → `<PistaNoticia>`) sobre este mismo motor.
 
+> 🎲 **Para una pieza generada ENTERA con IA** (reel viral, sátira, meme en vídeo: planos de un generador de imagen y vídeo, sin rodaje ni avatar), entra por **[video-ia-viral](../video-ia-viral/SKILL.md)**: ficha de 9 apartados, 9 plantillas, plan `plan-NNN.json` con manifiesto de generaciones, y el paso al formato montaje de este motor.
+
 📂 **Partes del manual:** [proceso-edicion.md](proceso-edicion.md) (Fase 3 · flujo bruto→publicación, 7 pasos) · [heygen.md](heygen.md) (avatar de IA) · [video-noticias](../video-noticias/SKILL.md) (formato noticias completo) · [motion-graphics](../motion-graphics/SKILL.md) (dirección de animación: jerarquía, timing, muelles/tokens) · [camara-avatar](../camara-avatar/SKILL.md) (cámara virtual dinámica del avatar: zoom/reencuadre motivados) · [diseno-sonoro](../diseno-sonoro/SKILL.md) (SFX, mezcla, ducking) · [reglas.md](reglas.md) (reglas operativas R01–R33) · [plantillas/](plantillas/README.md) (biblioteca de plantillas reutilizables).
 
 ---

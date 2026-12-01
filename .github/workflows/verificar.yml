@@ -85,6 +85,11 @@ jobs:
       - name: Validador de los bancos (Python, sin red)
         run: uv run manuales/edicion-video/scripts/revisar-bancos.py
 
+      # Sin argumento revisa el plan de ejemplo (ficticio) del formato IA viral:
+      # la puerta y el ejemplo de la skill no pueden divergir sin que se note.
+      - name: Validador del plan de vídeo IA (ejemplo)
+        run: node manuales/video-ia-viral/scripts/plan-ia.mjs revisar
+
       # El guard del producto. En un checkout del PRODUCTO comprueba rutas y
       # cadenas; si este workflow corre en el ESTUDIO (donde sonido/ y los
       # proyectos están trackeados a propósito) solo comprueba las cadenas,

@@ -4,12 +4,12 @@
 
 ## 1. Qué es esto
 
-**video-creator** produce vídeos cortos (9:16, 16:9, 1:1) con IA: piezas con un avatar hablando, montajes de clips y fotos, explicadores de noticias con voz en off y motion graphics. No es una app: es un **motor de vídeo programático** (Remotion: React + TypeScript) más **siete skills** que dicen cómo se decide cada capa, más **scripts portables** (Node y Python) que hacen el trabajo mecánico. El usuario te pide un vídeo; tú diriges: abres los artefactos, planificas como datos, validas, enseñas frames y renderizas.
+**video-creator** produce vídeos cortos (9:16, 16:9, 1:1) con IA: piezas con un avatar hablando, montajes de clips y fotos, explicadores de noticias con voz en off, piezas generadas enteramente con IA y motion graphics. No es una app: es un **motor de vídeo programático** (Remotion: React + TypeScript) más **ocho skills** que dicen cómo se decide cada capa, más **scripts portables** (Node y Python) que hacen el trabajo mecánico. El usuario te pide un vídeo; tú diriges: abres los artefactos, planificas como datos, validas, enseñas frames y renderizas.
 
 | Carpeta | Qué hay | De quién es |
 |---|---|---|
 | `remotion/` | El motor (proyecto npm). `src/motor/` es lo reutilizable: plan de gráficos, cámara virtual, sonido, noticias, montaje, demos. `src/Root.tsx` registra las composiciones del producto y `src/estudio.tsx` descubre las de cada proyecto. | Del sistema: no se edita para un proyecto concreto |
-| `manuales/<skill>/` | Las 7 skills (`SKILL.md` + referencias + `scripts/`): la capa de dirección, el «cómo se decide». | Del sistema |
+| `manuales/<skill>/` | Las 8 skills (`SKILL.md` + referencias + `scripts/`): la capa de dirección, el «cómo se decide». | Del sistema |
 | `herramientas/` | `setup.mjs` (instala y repara), `doctor.mjs` (diagnostica), `comun.mjs` (lo que comparten los scripts), `zonas.mjs` (qué es producto y qué es del usuario), `revisar-producto.mjs` (guard del repo). | Del sistema |
 | `proyectos/NNN/` | Un proyecto por vídeo, numerado con tres dígitos: artefactos (plan, layout, timeline), guion, material (avatar, b-roll, voz), pruebas y finales. | Del usuario |
 | `remotion/src/proyectos/NNN/` | El código de ese proyecto: `composiciones.tsx` y sus planes (`camara-NNN.ts`, `graficos-NNN.ts`, `cues-NNN.ts`, `subtitulos-NNN.ts`, `noticia-NNN.ts`, `metraje-NNN.ts`, `audio-NNN.ts`). | Del usuario |
@@ -68,6 +68,7 @@ Cada skill vive en `manuales/<skill>/SKILL.md` y se carga desde `.claude/skills/
 | `motion-graphics` | Gráficos con intención: jerarquía, timing en frames, la biblioteca `motor/graficos/`, su catálogo y el plan como datos (`graficos-NNN.ts`) con validador `revisaPlan()`. |
 | `diseno-sonoro` | SFX sincronizados al frame y con función narrativa: el set de `remotion/public/sfx/`, cues como datos (`cues-NNN.ts`), mezcla y ducking bajo la voz; voz y música por tramos (`audio-NNN.ts`). |
 | `video-noticias` | Formato completo: de una noticia a un short 9:16 con voz en off, papel + acento de marca y 7 beats; el plan `noticia-NNN.ts` y sus validadores. |
+| `video-ia-viral` | Formato completo: piezas generadas enteramente con IA (imagen → vídeo por el MCP conectado o `grok.py`) con la forma de los reels virales: ficha de 9 apartados, 9 plantillas, planos atados al tempo, texto dentro de la imagen, el plan `plan-NNN.json` con su manifiesto de generaciones y su puerta, el paso a `metraje-NNN.ts` y las cautelas (nada de personas reales). |
 | `motor-hyperframes` | El segundo motor (HTML + GSAP): cuándo elegirlo, su contrato, el puente de marca (`marca-a-css.mjs`) y sus puertas (`revisar-hf.mjs` + `hyperframes check`). |
 
 Cómo se invocan: en Claude Code, `/director-video`; en Codex, `$director-video`; o de forma implícita por la petición. Cuando una capa toca, **abre su SKILL.md y sigue sus tablas** en vez de improvisar.
@@ -81,6 +82,7 @@ Para ver lo que ya existe antes de inventar: los planes de `remotion/src/motor/d
    - gráficos: `revisaPlan(plan)` lo ejecuta la propia composición; `npm run lint` en `remotion/` comprueba tipos y reglas del resto;
    - noticias: `node manuales/video-noticias/scripts/revisar-plan.mjs <noticia-NNN.ts>` y `node manuales/video-noticias/scripts/revisar-broll.mjs <noticia-NNN.ts>`;
    - montaje: `node remotion/src/motor/metraje/revisar-metraje.mjs <metraje-NNN.ts>`;
+   - vídeo IA: `node manuales/video-ia-viral/scripts/plan-ia.mjs revisar <plan-NNN.json>` (y con `--final` antes de generar el `metraje-NNN.ts`);
    - subtítulos editoriales: `node manuales/edicion-video/scripts/revisar-subtitulos.mjs <subtitulos-NNN.ts> --marca remotion/src/marcas/<canal>.ts` (con `--marca` mide con las letras con las que se va a pintar);
    - voz y música por tramos: `node manuales/diseno-sonoro/scripts/revisar-audio.mjs <audio-NNN.ts> --fps <fps> --duracion <frames>`;
    - HyperFrames: `node manuales/motor-hyperframes/scripts/revisar-hf.mjs NNN`;
@@ -89,7 +91,7 @@ Para ver lo que ya existe antes de inventar: los planes de `remotion/src/motor/d
 3. **Nunca se edita desde Descargas** ni desde un archivo suelto. Lo que el usuario entrega se copia a `proyectos/NNN/` (original, avatar, b-roll, voz), y lo que Remotion tiene que ver, a `remotion/public/` con un nombre que lleve el número del proyecto. Antes de contar un solo frame, `ffprobe`: resolución, fps, rotación y audio reales.
 4. **El motor es compartido.** Lo propio de una pieza va en `remotion/src/proyectos/NNN/`. `remotion/src/motor/` se toca solo para arreglar algo que afecte a todos, y sin cambiar la salida de composiciones ya publicadas. Un canal nuevo es un archivo nuevo en `remotion/src/marcas/` copiado de `ejemplo.ts`, nunca un cambio en `MARCA_BASE`.
 5. **Determinismo.** Un fps por composición, todo en frames absolutos, `useCurrentFrame()`, nada de tiempo real ni de aleatorio sin semilla. Los planes son datos (objetos en `.ts`), no JSX suelto.
-6. **Lo que cuesta dinero se confirma.** HeyGen, ElevenLabs y xAI facturan por uso: antes de un `--final`, de una locución larga o de una generación, di cuánto y espera el sí.
+6. **Lo que cuesta dinero se confirma.** HeyGen, ElevenLabs y xAI facturan por uso, y también cualquier generador conectado por MCP: antes de un `--final`, de una locución larga o de una generación, di cuánto y espera el sí.
 7. **B-roll honesto.** Lo que existe se **trae** de un banco (Pexels, con manifiesto y crédito); lo que no existe se **genera**. Un lugar o un hecho reales generados con IA son prueba fabricada.
 8. Escribe en **español**: artefactos, comentarios y mensajes de commit. Comenta el **por qué**, no el qué.
 
@@ -130,6 +132,7 @@ Los scripts corren igual en los dos sistemas si se invocan así, **desde la raí
 | B-roll de archivo | `uv run manuales/edicion-video/scripts/bancos.py glosario` (y de ahí `contactos` → `traer`) |
 | Voz en off | `node manuales/video-noticias/scripts/generar-vo.mjs proyectos/NNN/guion-vo.txt` |
 | Pieza en HyperFrames | `node manuales/motor-hyperframes/scripts/nuevo-hf.mjs NNN --canal ejemplo` · `revisar-hf.mjs NNN` · `render-hf.mjs NNN` |
+| Pieza de vídeo IA | `node manuales/video-ia-viral/scripts/plan-ia.mjs tempo <pista>` · `nuevo NNN --plantilla A --bpm <bpm>` · `revisar <plan>` · `registrar <plan> <plano> <archivo> --herramienta <tool> --modelo <modelo>` · `metraje <plan>` |
 
 **Windows sin Git Bash:** Claude Code trabaja en PowerShell (pwsh 7 si existe; si no, 5.1). `node` y `uv` son ejecutables nativos y van igual. Si `npm` o `npx` fallan por la política de ejecución («npm.ps1 cannot be loaded»), usa `npm.cmd` y `npx.cmd`. Las herramientas del usuario están en `%LOCALAPPDATA%\video-creator\bin` (en macOS, en `.local/bin` de su carpeta personal) y los scripts las encuentran solos aunque el PATH de esa sesión no las tenga. Si `node --version` da una versión anterior a la 22 pero existe `$env:LOCALAPPDATA\video-creator\node\node.exe` (el Node portable que dejó `instalar.ps1`), un Node viejo del sistema le está ganando en el PATH: usa esa ruta completa en los comandos (`& "$env:LOCALAPPDATA\video-creator\node\node.exe" herramientas/doctor.mjs`) hasta que el usuario actualice o quite el viejo; el doctor lo avisa.
 

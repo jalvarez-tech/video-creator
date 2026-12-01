@@ -1,6 +1,6 @@
 # 🎬 video-creator — vídeos con IA, dirigidos por skills
 
-Un sistema para que un agente de IA (**Claude Code** o **Codex**) monte vídeos de verdad en tu máquina: piezas con avatar, shorts de noticias, gráficos animados, montajes de clips y fotos. No es una app: es un **motor de vídeo programático** (Remotion), un **segundo motor en HTML** (HyperFrames) y siete **skills** que le dicen al agente cómo se dirige una pieza —con validadores que miran el plan antes de renderizar y reglas que se aprendieron montando vídeos reales—.
+Un sistema para que un agente de IA (**Claude Code** o **Codex**) monte vídeos de verdad en tu máquina: piezas con avatar, shorts de noticias, gráficos animados, montajes de clips y fotos. No es una app: es un **motor de vídeo programático** (Remotion), un **segundo motor en HTML** (HyperFrames) y ocho **skills** que le dicen al agente cómo se dirige una pieza —con validadores que miran el plan antes de renderizar y reglas que se aprendieron montando vídeos reales—.
 
 Tú hablas con el agente en español («monta el vídeo con este guion», «convierte esta noticia en un short») y él abre la skill que toca, escribe los artefactos, valida y renderiza. Tú apruebas mirando frames. Todo corre **en local**; las únicas llamadas a internet son las de los servicios que tú decidas activar con una clave.
 
@@ -107,6 +107,7 @@ Cada skill es una carpeta `manuales/<skill>/` con su `SKILL.md`; el instalador l
 | [motion-graphics](manuales/motion-graphics/SKILL.md) | Dirección de gráficos animados + la biblioteca y el catálogo (`Catalogo`) + el plan como datos | «anima este título», «un contador», «lower-third», «CTA» |
 | [diseno-sonoro](manuales/diseno-sonoro/SKILL.md) | SFX, mezcla, ducking bajo la voz, recetario por gráfico; voz y música por tramos (`audio-NNN.ts`) | siempre que haya un gráfico o un corte que sonorizar |
 | [video-noticias](manuales/video-noticias/SKILL.md) | 📰 Formato completo: noticia → short 9:16 editorial sin avatar, voz en off + 9 tomas | «monta esta noticia», «explicador», «vídeo editorial» |
+| [video-ia-viral](manuales/video-ia-viral/SKILL.md) | 🎲 Formato completo: pieza generada enteramente con IA (por el MCP de generación conectado) con la forma de los reels virales: ficha de 9 apartados, 9 plantillas, planos atados al tempo, manifiesto de generaciones y puerta | «haz un vídeo con IA de…», «reel viral», «sátira con IA», «un vídeo como este» |
 | [motor-hyperframes](manuales/motor-hyperframes/SKILL.md) | 🧱 El segundo motor (HTML+GSAP), sus puertas y el puente de marca | «con hyperframes», «en HTML», «segundo motor» |
 
 Las reglas de trabajo para el agente (artefactos antes que código, validadores antes de renderizar, dónde van las claves) están en [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md) lo importa para Claude Code.
@@ -155,6 +156,8 @@ video-creator/
 │   ├── diseno-sonoro/        #   SFX, voz y música, mezcla, ducking · sfx-base/ (los 55 sintetizados) · scripts/sfx.mjs · revisar-audio.mjs
 │   ├── video-noticias/       #   📰 formato noticias + recetario-tomas.md + artefactos/01-noticia.md
 │   │   └── scripts/          #   generar-vo.mjs (cronometra la voz) · revisar-plan · revisar-broll · revisar-velo
+│   ├── video-ia-viral/       #   🎲 formato IA viral · plantillas.md · generacion.md (MCP) · audio.md · motor.md · artefactos/01-ficha.md · ejemplos/
+│   │   └── scripts/          #   plan-ia.mjs (nuevo · tempo · rejilla · revisar · registrar · metraje)
 │   └── motor-hyperframes/    #   🧱 segundo motor · plantilla/ (HTML + GSAP vendorizado) · contrato-hf.md · equivalencias.md
 │       └── scripts/          #   nuevo-hf · marca-a-css · revisar-hf · render-hf.mjs · instalar-skill-hf
 ├── remotion/                 # EL MOTOR (proyecto npm; ver remotion/README.md)
@@ -243,6 +246,7 @@ node manuales/motion-graphics/scripts/revisar-catalogo.mjs
 node manuales/motion-graphics/scripts/revisar-marca.mjs
 node manuales/video-noticias/scripts/revisar-plan.mjs
 node manuales/video-noticias/scripts/revisar-velo.mjs
+node manuales/video-ia-viral/scripts/plan-ia.mjs revisar
 uv run manuales/edicion-video/scripts/revisar-bancos.py
 node herramientas/revisar-producto.mjs
 ```
@@ -252,6 +256,7 @@ Y desde `remotion/`: `npm run lint` (eslint + tsc) y `npx remotion still src/ind
 - `revisar-catalogo.mjs`: toda ficha del catálogo de gráficos tiene ruta y toda ruta tiene ficha (el catálogo se **deriva** del código con `generar-catalogo.mjs`, no se edita a mano).
 - `revisar-marca.mjs`: los invariantes de identidad que el compilador no ve (que dos marcas coexisten, que el registro compartido es una sola verdad, que el orden de `PIEZAS` no se movió).
 - `revisar-plan.mjs` sin argumento valida la demo de noticias; con un plan, ese plan. `revisar-velo.mjs` prueba que la regla `veloProtege` avisa cuando falta el velo sobre metraje.
+- `plan-ia.mjs revisar` sin argumento valida el plan de ejemplo (ficticio) del formato IA viral; con un plan, ese plan.
 - `revisar-bancos.py`: el pipeline de b-roll, sin red.
 - `revisar-producto.mjs`: que ningún archivo compartido cite rutas del estudio ni cadenas privadas.
 
@@ -259,4 +264,4 @@ Y desde `remotion/`: `npm run lint` (eslint + tsc) y `npx remotion still src/ind
 
 ---
 
-📖 **Antes de montar un vídeo real, lee** [manuales/edicion-video/SKILL.md](manuales/edicion-video/SKILL.md) — o entra directamente por el [director](manuales/director-video/SKILL.md). Si la pieza sale de una noticia, por [video-noticias](manuales/video-noticias/SKILL.md). Si va en el segundo motor, por [motor-hyperframes](manuales/motor-hyperframes/SKILL.md).
+📖 **Antes de montar un vídeo real, lee** [manuales/edicion-video/SKILL.md](manuales/edicion-video/SKILL.md) — o entra directamente por el [director](manuales/director-video/SKILL.md). Si la pieza sale de una noticia, por [video-noticias](manuales/video-noticias/SKILL.md). Si se genera entera con IA, por [video-ia-viral](manuales/video-ia-viral/SKILL.md). Si va en el segundo motor, por [motor-hyperframes](manuales/motor-hyperframes/SKILL.md).
