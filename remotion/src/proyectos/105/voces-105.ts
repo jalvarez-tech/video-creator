@@ -4,7 +4,7 @@
  * (LUFS integrados de su ventana de voz, `limites-voz.py --margen 12`). `historia.ts` iguala con esto.
  * Música medida: -13.7 LUFS.
  */
-import type { VocesMedidas } from "../101/historia";
+import type { VocesMedidas } from "../historias-mas/historia";
 
 export const VOCES_105: VocesMedidas = {
   "voz-noticias": {

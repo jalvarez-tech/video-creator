@@ -24,6 +24,9 @@ import { ComposicionesDelEstudio } from "./estudio";
 import { Escena3DDemo } from "./motor/demos/Escena3DDemo";
 import { escena3dDemo } from "./motor/demos/escena3d-demo";
 import { duracion3d } from "./motor/escena3d";
+import { Miniatura } from "./motor/Miniatura";
+import { FORMATO_MINIATURA } from "./motor/miniatura-youtube";
+import { miniaturaDemo } from "./motor/demos/miniatura-demo";
 
 /**
  * EL REGISTRO DE COMPOSICIONES — y el único sitio donde motor, marcas y
@@ -224,6 +227,22 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+
+      {/* ── Miniatura de YouTube (motor/Miniatura.tsx + motor/miniatura-youtube.ts) ──
+          1280×720 y un solo frame: imagen dominante, 0-4 palabras con una
+          acentuada en tinta cálida, velo o contorno, un atractor que une dos
+          cosas y la esquina de la duración libre. El plan es DATOS
+          (miniatura-demo.ts → PlanMiniatura) con su validador,
+          `revisaMiniatura()`, y su puerta: revisar-miniatura.mjs. Un proyecto
+          registra la suya igual, como `MiniaturaNNN`, y la saca con
+          `npx remotion still`. Como en NoticiaDemo, la marca se elige aquí.
+          Manual: manuales/motion-graphics/SKILL.md §8b */}
+      <Composition
+        id="MiniaturaDemo"
+        component={Miniatura}
+        defaultProps={{ marca: EJEMPLO, ...miniaturaDemo }}
+        {...FORMATO_MINIATURA}
       />
 
       {/* ── EL ESTUDIO ── todo lo que haya en src/proyectos/NNN/composiciones.tsx,

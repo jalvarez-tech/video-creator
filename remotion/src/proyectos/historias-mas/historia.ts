@@ -2,8 +2,14 @@
  * LAS HISTORIAS VERTICALES DE MAS (101-104) — el molde de datos que comparten y el audio que sale de él.
  *
  * Cuatro clips cortos 9:16 para redes (Fundación MAS · MAS Estrellitas 2026), cada uno con UNA historia dicha por las
- * niñas y sin voz en off. Comparten molde, piezas (`piezas-101.tsx`), cierre en papel y receta de audio; cada uno trae
+ * niñas y sin voz en off. Comparten molde, piezas (`piezas-historias.tsx`), cierre en papel y receta de audio; cada uno trae
  * sus datos en `src/proyectos/NNN/historia-NNN.ts`. Plan de la serie: `proyectos/101/artefactos/01-plan.md`.
+ *
+ * POR QUÉ ESTA CARPETA (2026-12-10). Lo que comparte la serie vivía en `proyectos/101/` y 102-105 lo importaban de ahí:
+ * el linter lo para (un proyecto no importa de otro). No sube a `src/motor/` porque es la identidad de un cliente y una
+ * cuenta bancaria, y el motor viaja al producto. Una carpeta de SERIE sin número (`historias-mas/`) sigue en la zona del
+ * estudio (`herramientas/zonas.mjs`), no la descubre `estudio.tsx` (no tiene `composiciones.tsx`) y no choca con la
+ * regla, que solo mira las carpetas numeradas. Lo que usaba del 097 (papel, cuenta) es copia, como en 098-100 y 106.
  *
  * Datos puros (la puerta y los scripts lo cargan con node): nada de JSX aquí.
  *

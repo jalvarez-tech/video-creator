@@ -1,7 +1,8 @@
 /**
  * LAS PIEZAS VERTICALES DE LAS HISTORIAS DE MAS (101-104): el papel recortado y el trazo a mano del 097, recolocados en
- * 9:16 (`proyectos/101/artefactos/02-layout.md`). Lo que no cambia se importa del 097 tal cual (identidad, letra, borde
- * rasgado, texto con acento, estrellas): las historias se leen como la misma campaña que el vídeo largo.
+ * 9:16 (`proyectos/101/artefactos/02-layout.md`). Lo que no cambia es el del 097 tal cual (identidad, letra, borde
+ * rasgado, texto con acento, estrellas: `piezas-papel.tsx`, una copia): las historias se leen como la misma campaña que el
+ * vídeo largo.
  *
  * ZONAS SEGURAS de Reels/TikTok/Shorts en 1080×1920 (02-layout §2): arriba, hasta y = 230, va la cabecera de la app;
  * abajo, desde y ≈ 1500, el pie de foto y los botones; a la derecha, desde x ≈ 960 entre y = 1000 y 1700, la columna de
@@ -12,8 +13,8 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { EASE } from "../../motor/motion";
-import { C, DOSIS, EstrellaSvg, MONTSERRAT, PAPEL_URL, TextoAcento, bordeRasgado, rampa, useMuelle } from "../097/piezas-097";
-import { CUENTA } from "../097/textos-097";
+import { C, DOSIS, EstrellaSvg, MONTSERRAT, PAPEL_URL, TextoAcento, bordeRasgado, rampa, useMuelle } from "./piezas-papel";
+import { CUENTA } from "./cuenta";
 import type { TiraHistoria } from "./historia";
 
 /**

@@ -77,7 +77,7 @@ Cada skill vive en `manuales/<skill>/SKILL.md` y se carga desde `.claude/skills/
 
 Cómo se invocan: en Claude Code, `/director-video`; en Codex, `$director-video`; o de forma implícita por la petición. Si la petición es de **negocio** (un canal, monetizar, clientes) y no de un vídeo concreto, la puerta es `youtube-channel` (o `agencia-video` para clientes); cuando toca producir una pieza, se pasa a `director-video`. Cuando una capa toca, **abre su SKILL.md y sigue sus tablas** en vez de improvisar.
 
-Para ver lo que ya existe antes de inventar: los planes de `remotion/src/motor/demos/` (`plan-demo.ts`, `graficos-demo.ts`, `noticia-demo.ts`, `camara-demo.ts`, `subtitulos-demo.ts`, `escena3d-demo.ts`) y las composiciones del producto en `remotion/src/Root.tsx` (`Prueba`, `TutorialYT`, `VerticalSocial`, `FeedCuadrado`, `Avatar16x9`, `DemoCamara`, `Catalogo`, `GraficosDemo`, `PlanDemo`, `NoticiaDemo`, `SubtitulosDemo`, `Escena3DDemo`, `Escena3DDemoVertical`). Copiar de una demo es mejor que empezar de cero.
+Para ver lo que ya existe antes de inventar: los planes de `remotion/src/motor/demos/` (`plan-demo.ts`, `graficos-demo.ts`, `noticia-demo.ts`, `camara-demo.ts`, `subtitulos-demo.ts`, `escena3d-demo.ts`, `miniatura-demo.ts`) y las composiciones del producto en `remotion/src/Root.tsx` (`Prueba`, `TutorialYT`, `VerticalSocial`, `FeedCuadrado`, `Avatar16x9`, `DemoCamara`, `Catalogo`, `GraficosDemo`, `PlanDemo`, `NoticiaDemo`, `SubtitulosDemo`, `Escena3DDemo`, `Escena3DDemoVertical`, `MiniaturaDemo`). Copiar de una demo es mejor que empezar de cero.
 
 ## 5. Reglas de trabajo
 
@@ -91,6 +91,7 @@ Para ver lo que ya existe antes de inventar: los planes de `remotion/src/motor/d
    - voz y música por tramos: `node manuales/diseno-sonoro/scripts/revisar-audio.mjs <audio-NNN.ts> --fps <fps> --duracion <frames>`;
    - HyperFrames: `node manuales/motor-hyperframes/scripts/revisar-hf.mjs NNN`;
    - escena 3D: el motor comprueba solo, al cargar, que `pintar(t)` es determinista (si no, el render para con el motivo); después la hoja de momentos con `node manuales/motion-graphics/scripts/hoja-3d.mjs <Comp> --escena <escena3d-NNN.ts>` y su puntuación (`manuales/motion-graphics/escenas-3d.md` §4);
+   - miniatura de YouTube: `node manuales/motion-graphics/scripts/revisar-miniatura.mjs <miniatura-NNN.ts> --marca remotion/src/marcas/<canal>.ts` y, tras el still, su versión a 168×94 (`manuales/motion-graphics/SKILL.md` §8b);
    - motor y marca: `node manuales/motion-graphics/scripts/revisar-marca.mjs` y `node manuales/motion-graphics/scripts/revisar-catalogo.mjs`;
    - guion narrado (antes de locutar): `node manuales/video-narrado/scripts/revisar-guion.mjs proyectos/NNN/guion-vo.txt --formato <short-60|largo|…>`;
    - el vídeo YA exportado, después del render final y antes de subirlo: `node manuales/edicion-video/scripts/revisar-final.mjs proyectos/NNN/finales/<final>.mp4 --plataforma youtube-short|tiktok-rewards|youtube-largo|reel` (duración de la plataforma, −14/−15 LUFS ±1 con pico ≤ −1 dBTP, negros, congelados, fps constantes, rotación y audio; `--fundidos a-b` y `--congelados-permitidos a-b` declaran lo que es a propósito; sale con 1 si hay errores);
@@ -134,6 +135,7 @@ Los scripts corren igual en los dos sistemas si se invocan así, **desde la raí
 | Render de prueba a 720p | `cd remotion` · `npx remotion render src/index.ts <Comp> out/<comp>-720p.mp4 --scale=0.5` |
 | Escena 3D: hoja de momentos y prueba | `node manuales/motion-graphics/scripts/hoja-3d.mjs <Comp> --escena <escena3d-NNN.ts>` · `cd remotion` · `npx remotion render src/index.ts <Comp> out/<comp>-prueba.mp4 --gl=angle --scale=0.5` (siempre con `--gl=angle`) |
 | Pieza con `color` por plano (R32) | `cd remotion` · `npx remotion render src/index.ts <Comp> out/<comp>.mp4 --scale=1 --gl=angle --crf=10` y, para la prueba, reducir con ffmpeg a 540×960 (`scale=540:960:flags=lanczos`): a `--scale=0.5` el camino con efectos sale aliasado |
+| Miniatura de YouTube (1280×720) | `node manuales/motion-graphics/scripts/revisar-miniatura.mjs <miniatura-NNN.ts> --marca remotion/src/marcas/<canal>.ts` · `cd remotion` · `npx remotion still src/index.ts MiniaturaNNN out/miniatura-NNN.png` · `ffmpeg -i out/miniatura-NNN.png -vf scale=168:94:flags=area out/miniatura-NNN-168.png` |
 | Artefactos de un proyecto | `node manuales/director-video/scripts/artefactos.mjs NNN` |
 | Transcribir | `node manuales/edicion-video/scripts/transcribir.mjs <entrada> [salida.json] [idioma]` (con `--palabras`, tiempos por palabra) |
 | Subtítulos editoriales desde el guion marcado | `node manuales/edicion-video/scripts/trozos-editoriales.mjs <guion.txt> <palabras.json>` · `revisar-subtitulos.mjs <subtitulos-NNN.ts> --marca remotion/src/marcas/<canal>.ts` |

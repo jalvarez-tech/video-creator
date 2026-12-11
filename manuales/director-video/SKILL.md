@@ -36,6 +36,7 @@ metadata:
 | **Cámara** del avatar (zoom / reencuadre / hacer espacio) | [camara-avatar](../camara-avatar/SKILL.md) | `camara.ts` · `CamaraVirtual.tsx` · `camara-NNN.ts` |
 | **Motion graphics** (títulos, datos, transiciones, CTA) | [motion-graphics](../motion-graphics/SKILL.md) | `motion.ts` · `theme.ts` · **biblioteca `motor/graficos/`** ([catálogo](../motion-graphics/catalogo-graficos.md)) · `graficos-NNN.ts` + `PistaGraficos` |
 | **Escenas 3D** (maqueta, producto, despiece o datos con volumen, con three.js) | [motion-graphics → escenas-3d](../motion-graphics/escenas-3d.md) | `motor/escena3d/` · `escena3d-NNN.ts` + `<Pista3D>` · hoja `hoja-3d.mjs` · render con `--gl=angle` · demo `Escena3DDemo` |
+| **Miniatura** de YouTube (1280×720: imagen dominante, 0-4 palabras, atractor, esquina libre) | [motion-graphics §8b](../motion-graphics/SKILL.md) | `motor/Miniatura.tsx` + `miniatura-youtube.ts` · `miniatura-NNN.ts` · puerta `revisar-miniatura.mjs` · demo `MiniaturaDemo` |
 | **Sonido** (SFX, mezcla, ducking) | [diseno-sonoro](../diseno-sonoro/SKILL.md) | `sound/cues.ts` · `PistaSonido.tsx` · `cues-NNN.ts` |
 | **B-roll** generado con IA | **Grok Imagine**, API directa de xAI (ver §3h; `seedance-20` es un skill externo y de pago, ver §3h) | `manuales/edicion-video/scripts/grok.py` · clips en `proyectos/NNN/broll/grok/` |
 | **B-roll de archivo** (lugares, objetos y gestos REALES) | **Pexels**, banco gratuito de uso comercial (ver §3h) | `manuales/edicion-video/scripts/bancos.py` · manifiesto en `proyectos/NNN/broll/manifiesto.json` |
