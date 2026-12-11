@@ -34,8 +34,8 @@ description: Socio comercial para monetizar con vídeo: la skill PRINCIPAL de ca
 | 2 | **Ideas** | usuario elige 1 de las 3 mejores | [investigacion.md §3](investigacion.md) | `canal.mjs idea …` y `pieza --nueva --idea …` |
 | 3 | **Guion** | 🚪 **visto bueno del usuario** | [guiones.md](guiones.md), `revisar-guion.mjs` | `proyectos/NNN/guion.md` + `guion-vo.txt`; `pieza … --estado guion --si` |
 | 4 | **Voz** | 🚪 **gasto confirmado** (AGENTS.md §5.6) | la habilidad del nicho | la voz medida; `--estado voz --si` |
-| 5 | **Montaje** | agente, con frames al usuario | [director-video](../director-video/SKILL.md) + la habilidad; artefactos y validadores de AGENTS.md §5 | prueba a 720p, final; `--estado montaje` |
-| 6 | **Empaquetado** | usuario elige título y miniatura | [empaquetado.md](empaquetado.md), [politicas.md §9](politicas.md) | `proyectos/NNN/publicar/paquete.json`; `canal.mjs paquete …`; `--estado empaquetado` |
+| 5 | **Montaje** | agente, con frames al usuario | [director-video](../director-video/SKILL.md) + la habilidad; artefactos y validadores de AGENTS.md §5 | prueba a 720p, final y su puerta `revisar-final.mjs … --plataforma …`; `--estado montaje` |
+| 6 | **Empaquetado** | usuario elige título y miniatura | [empaquetado.md](empaquetado.md), [politicas.md §9](politicas.md) | `proyectos/NNN/publicar/paquete.json`; miniatura con `<Miniatura>` y `revisar-miniatura.mjs`; `canal.mjs paquete …`; `--estado empaquetado` |
 | 7 | **Publicación** | 🚪 **sí del usuario, pieza a pieza** | Studio (o una herramienta conectada, con permiso) | `--estado publicado --si --url …` |
 | 8 | **Medición** | agente propone, usuario confirma reglas | [analitica.md](analitica.md) | `canal.mjs medir …` a los 3, 7 y 28 días; `canal.mjs regla …` |
 
@@ -107,8 +107,6 @@ node manuales/youtube-channel/scripts/canal.mjs revisar <canal>
 
 ## 8. Lo que todavía no hace el sistema (propuestas aparte)
 
-- **Composición de miniatura** reutilizable (1280×720, fondo del vídeo sin subtítulos, texto en zona segura): hoy se hace una `MiniaturaNNN` por proyecto.
 - **Muñecos riggeados** (2D y como pieza de `escena3d`) para canales con mascota o personajes.
-- **`revisar-final`**: duración por plataforma, LUFS, negros, congelados y saltos inesperados antes de subir.
 - **Alineación guion-Whisper** para subtítulos exactos en piezas largas.
 - **API de YouTube Analytics** con permiso del usuario (la clave la escribe él en `.env`), para no cargar el CSV a mano.

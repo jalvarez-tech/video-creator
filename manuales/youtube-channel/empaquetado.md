@@ -43,8 +43,12 @@ Escribe **3 títulos** y elige con el usuario; Studio permite probar variantes (
 
 **Cómo se produce** en el sistema:
 - **Fondo**: el fotograma más fuerte del propio vídeo renderizado **sin** la capa de subtítulos (en Remotion se apaga la capa; nada de borrar texto a posteriori), o una imagen generada para la miniatura (registrada en el manifiesto, como cualquier generación).
-- **Texto y atractores**: con el motor, no en el prompt del generador (los modelos escriben mal). Una composición `MiniaturaNNN` de 1280×720 en `remotion/src/proyectos/NNN/` renderizada con `npx remotion still`, o una página de [HyperFrames](../motor-hyperframes/SKILL.md), que mide contraste y layout.
-- **3 variantes** que cambian **una** cosa (la imagen, el texto o el encuadre), para *Probar y comparar*.
+- **Texto y atractores**: con el motor, no en el prompt del generador (los modelos escriben mal). La pieza `<Miniatura>` del motor ya trae estas reglas: se escribe un plan `miniatura-NNN.ts` en `remotion/src/proyectos/NNN/` con la marca del canal, se le pasa su puerta y se renderiza con `npx remotion still` junto a su versión a 168×94. El flujo completo está en [motion-graphics §8b](../motion-graphics/SKILL.md) y la demo es la composición `MiniaturaDemo`:
+  ```bash
+  node manuales/motion-graphics/scripts/revisar-miniatura.mjs remotion/src/proyectos/NNN/miniatura-NNN.ts --marca remotion/src/marcas/<canal>.ts
+  ```
+  Lo que la puerta no ve porque no está en el plan (si la imagen domina, si el sujeto se separa del fondo, si la miniatura promete lo que el vídeo da) se juzga en el still.
+- **3 variantes** que cambian **una** cosa (la imagen, el texto o el encuadre), para *Probar y comparar*: tres composiciones con el mismo plan y un solo campo distinto.
 
 **Short:** la portada sale de un fotograma (se elige en la app de YouTube al subir) y en el feed el **fotograma 0 hace de miniatura**: por eso la regla del formato es «el fotograma 0 es la premisa» ([guiones.md §2](guiones.md)).
 
@@ -100,6 +104,11 @@ Títulos de capítulo cortos (2-5 palabras) y con palabras que la gente busca: t
 
 ## 8. Publicación
 
+- **Antes de subir, la puerta del archivo final.** El paquete mira lo que acompaña al vídeo; esta mira el vídeo exportado: duración de la plataforma, sonoridad y pico, negros, imagen congelada, fps constantes, resolución y audio. Sale con 1 si hay errores, y entonces no se sube:
+  ```bash
+  node manuales/edicion-video/scripts/revisar-final.mjs proyectos/NNN/finales/<final>.mp4 --plataforma youtube-short
+  ```
+  La plataforma es `youtube-short` (hasta 3 min, si no se publica como vídeo largo), `youtube-largo` (avisa por debajo de 8 min, sin anuncios a mitad), `tiktok-rewards` (más de 1 min para cobrar) o `reel`. Los fundidos a negro y los congelados a propósito se declaran con `--fundidos` y `--congelados-permitidos`.
 - **Programar**, no publicar a lo loco: la hora pico del público (Studio → Estadísticas → Audiencia → «Cuándo están conectados tus espectadores»).
 - **Una pieza cada vez, con el sí del usuario.** Si hay una herramienta de publicación conectada (un MCP de redes o la API de YouTube), se usa con su permiso pieza a pieza; nunca colas masivas. Las cuentas nuevas se «calientan» con actividad real antes de automatizar nada.
 - Tras publicar: `canal.mjs pieza <canal> <id> --estado publicado --url <enlace>` y la fecha. La medición empieza a los **3 días** ([analitica.md](analitica.md)).

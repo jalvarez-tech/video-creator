@@ -36,7 +36,7 @@ TikTok solo paga piezas de **más de 1 minuto**: si la pieza va también allí, 
 | 7 | Planos | §3 | `metraje-NNN.ts`, `graficos-NNN.ts`, `escena3d-NNN.ts`… desde la tabla de frames |
 | 8 | Texto en pantalla | `transcribir.mjs --palabras` → `trozos-editoriales.mjs` → `revisar-subtitulos.mjs … --marca …` | `subtitulos-NNN.ts` |
 | 9 | Sonido | [diseno-sonoro](../diseno-sonoro/SKILL.md): `audio-NNN.ts` (voz + música con tramos, ducking) y `cues-NNN.ts` (SFX en los golpes) | `revisar-audio.mjs` sale con 0 |
-| 10 | Fotograma, 720p, final | AGENTS.md §5.2 | frames enseñados al usuario antes de exportar |
+| 10 | Fotograma, 720p, final | AGENTS.md §5.2 | frames enseñados al usuario antes de exportar; la final pasa `revisar-final.mjs … --plataforma …` |
 | 11 | Empaquetado | [empaquetado.md](../youtube-channel/empaquetado.md) | `publicar/paquete.json` → `canal.mjs paquete` |
 
 **Un fps por composición** (30 por defecto) y todo en frames absolutos: los de la tabla de `generar-vo.mjs` ya lo están.
