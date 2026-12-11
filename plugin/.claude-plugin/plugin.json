@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "video-creator",
   "version": "1.0.0",
-  "description": "Instala y actualiza un estudio de video-creator (motor Remotion + 8 skills de dirección de vídeo) en macOS o Windows, sin administrador, y te lleva hasta el primer vídeo.",
+  "description": "Instala y actualiza un estudio de video-creator (motor Remotion + 11 skills de dirección de vídeo y monetización) en macOS o Windows, sin administrador, y te lleva hasta el primer vídeo.",
   "author": { "name": "John Stevans Alvarez", "url": "https://github.com/jalvarez-tech" },
   "homepage": "https://github.com/jalvarez-tech/video-creator-producto",
   "repository": "https://github.com/jalvarez-tech/video-creator-producto",

@@ -7,10 +7,10 @@ description: >-
   reconocible, texto dentro de la imagen, planos atados al tempo de la música
   y corte seco en el golpe. Trae la ficha de 9 apartados
   (concepto y gancho · guion plano a plano · personajes · texto · montaje ·
-  audio · look · por qué funciona · plan de generación), 9 plantillas
+  audio · look · por qué funciona · plan de generación), 10 plantillas
   (catálogo de clichés, promesa literalizada, auge y caída, saga, metáfora con
   voz en off, un personaje en N situaciones, a cámara, cámara de seguridad,
-  curaduría), reglas técnicas medidas, audio y tempo, el contrato con el
+  curaduría, proceso con reveal), reglas técnicas medidas, audio y tempo, el contrato con el
   generador y su manifiesto, el paso al motor (plan-NNN.json → metraje-NNN.ts)
   y las cautelas (nada de personas reales, música con licencia, etiqueta IA).
   Úsalo cuando se pida un vídeo generado con IA, un reel viral, una sátira, un
@@ -60,9 +60,9 @@ Es lo primero que se escribe y sirve en las dos direcciones: **analizar una refe
 
 **Una idea por plano.** Si un plano necesita dos acciones, son dos planos.
 
-## 3. Las 9 plantillas
+## 3. Las 10 plantillas
 
-Detalle, estructura y prompts tipo en [plantillas.md](plantillas.md).
+Detalle, estructura y prompts tipo en [plantillas.md](plantillas.md); la J, que es otra familia (9:16, sin texto ni voz, sonido del propio proceso), en [proceso-con-reveal.md](proceso-con-reveal.md).
 
 | Id | Plantilla | Planos · s | Manda | Para |
 |---|---|---|---|---|
@@ -75,8 +75,9 @@ Detalle, estructura y prompts tipo en [plantillas.md](plantillas.md).
 | **G** | A cámara con insertos | 10-20 · 60-200 | voz | dar la cara después de una saga |
 | **H** | Cámara de seguridad + confesión | 12-30 · 40-60 | voz | suspense, «nada de esto es real» y palabra clave en comentarios |
 | **I** | Curaduría de obra ajena + oferta | 1 tarjeta | texto | presentar el trabajo de otro (con permiso) y vender |
+| **J** | Proceso satisfactorio con reveal | 3-20 · 10-65 | el arco del proceso | limpieza, construcción u objeto imposible: estado feo → etapas → reveal, con el ASMR del clip |
 
-Elegir: **¿qué quieres que haga el público?** Compartir sin discutir → A, C, F. Comentar → B (lista abierta), D, G, H (palabra clave). Volver mañana → D.
+Elegir: **¿qué quieres que haga el público?** Compartir sin discutir → A, C, F; verlo entero y otra vez → J. Comentar → B (lista abierta), D, G, H (palabra clave). Volver mañana → D.
 
 ## 4. Reglas técnicas (medidas)
 

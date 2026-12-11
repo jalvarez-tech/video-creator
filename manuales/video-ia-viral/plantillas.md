@@ -118,9 +118,13 @@ Prompt tipo: *"2000s amateur flash photo, [character] [doing the excess] in a cl
 - No hay generación: el plan es la tarjeta. La puerta exige `cautelas.obraAjena` (permiso y crédito).
 - Si el vídeo incrustado imita a personas o marcas reales, no lo cures: el problema pasa a ser tuyo.
 
+## J · Proceso satisfactorio con reveal
+
+Otra familia: 9:16, sin texto ni voz, con el sonido del propio proceso y un arco de estado inicial → etapas → reveal. Todo en [proceso-con-reveal.md](proceso-con-reveal.md); las reglas comunes de abajo **no** se le aplican (ni texto dentro de la imagen ni muro de sonido).
+
 ---
 
-## Lo que comparten las nueve
+## Lo que comparten las nueve (A-I)
 
 1. **Una idea por pieza, entendida en 1 s:** lo absurdo pegado a un contexto reconocible.
 2. **El plano más fuerte primero**, el remate en el último tercio y la firma al final.

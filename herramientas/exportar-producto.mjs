@@ -56,7 +56,7 @@ const INTOCABLE_EN_DESTINO = [
 ];
 
 /** Zonas de CONTENIDO que el producto ignora (las de agentes ya van en la sección 4 del .gitignore). */
-const ZONAS_GITIGNORE = ["sonido/", "proyectos/", "remotion/src/proyectos/", "remotion/src/marcas/", "remotion/public/", "archivos/"];
+const ZONAS_GITIGNORE = ["sonido/", "proyectos/", "canales/", "remotion/src/proyectos/", "remotion/src/marcas/", "remotion/public/", "archivos/"];
 
 /**
  * Las reglas de .gitignore del producto para las zonas del estudio, derivadas de

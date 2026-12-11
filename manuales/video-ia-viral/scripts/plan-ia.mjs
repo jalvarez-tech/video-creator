@@ -70,8 +70,11 @@ export const PLANTILLAS = {
   G: { slug: "a-camara", nombre: "A cámara con insertos", planos: [10, 20], segundos: [60, 200], segPlano: 2.8, tiempos: 0, formato: "9:16", audio: "a-camara", manda: "voz" },
   H: { slug: "vigilancia", nombre: "Suspense de cámara de seguridad + confesión", planos: [12, 30], segundos: [40, 60], segPlano: 2, tiempos: 0, formato: "9:16", audio: "voz-en-off", manda: "voz" },
   I: { slug: "curaduria", nombre: "Curaduría de obra ajena + oferta", planos: [1, 3], segundos: [15, 60], segPlano: 20, tiempos: 0, formato: "4:5", audio: "musica", manda: "texto" },
+  // J: el arco de proceso (estado inicial → etapas → reveal) manda sobre el corte, y el sonido es el
+  // del propio clip (ASMR, agua, herramientas): por eso «ambiente» y sin pista aparte (proceso-con-reveal.md).
+  J: { slug: "proceso", nombre: "Proceso satisfactorio con reveal", planos: [3, 20], segundos: [10, 65], segPlano: 3, tiempos: 0, formato: "9:16", audio: "ambiente", manda: "proceso" },
 };
-const TIPOS_AUDIO = ["musica", "musica+dialogo", "voz-en-off", "a-camara", "dialogo"];
+const TIPOS_AUDIO = ["musica", "musica+dialogo", "voz-en-off", "a-camara", "dialogo", "ambiente"];
 
 /**
  * Marcas que los modelos pintan con gusto y que en una pieza publicada son un
@@ -168,7 +171,8 @@ export async function revisarPlan(plan, { rutaPlan, final = false } = {}) {
     if (caut.musicaConLicencia !== true) (final ? E : A)("cautelas.musicaConLicencia no es true: una canción de tendencia sin licencia tumba la pieza por copyright (§9.3)");
   }
   if (final && !vacio(audio.pista) && !fs.existsSync(desdeRaiz(audio.pista))) E(`audio.pista no existe en disco: ${audio.pista}`);
-  if (final && vacio(audio.pista) && plan?.plantilla !== "I") E("audio.pista vacío: sin pista no hay rejilla que comprobar ni pieza que renderizar");
+  // I no lleva pista propia y J suena con el audio de sus clips (proceso-con-reveal.md §4).
+  if (final && vacio(audio.pista) && !["I", "J"].includes(plan?.plantilla)) E("audio.pista vacío: sin pista no hay rejilla que comprobar ni pieza que renderizar");
 
   // Personajes: todos ficticios.
   const personajes = Array.isArray(plan?.personajes) ? plan.personajes : [];

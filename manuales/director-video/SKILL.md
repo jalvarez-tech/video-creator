@@ -47,6 +47,8 @@ metadata:
 | **Subtítulos editoriales** (trozos cortos —hasta 5 palabras, 3 en el acento— con una palabra acentuada; el modo de texto `editorial`) | edicion-video, [R30](../edicion-video/reglas.md) | `subtitulos-editoriales.ts` · `SubtitulosEditoriales.tsx` · `subtitulos-NNN.ts` (`BloqueEditorial[]`) · puerta `revisar-subtitulos.mjs … --marca <canal>.ts` · demo `SubtitulosDemo` |
 | **Voz y música** (la voz de cada toma, una locución, una música bajo la voz) | [diseno-sonoro §11](../diseno-sonoro/SKILL.md) | `sound/tramos.ts` · `PistaAudio.tsx` · `audio-NNN.ts` (`TramoAudio[]`) · puerta `revisar-audio.mjs` |
 | **Segundo motor** (HTML+GSAP, render local) | [motor-hyperframes](../motor-hyperframes/SKILL.md) · [contrato](../motor-hyperframes/contrato-hf.md) · [equivalencias](../motor-hyperframes/equivalencias.md) | `manuales/motor-hyperframes/scripts/render-hf.mjs` · `proyectos/NNN/hf/` · `nuevo-hf.mjs` · `revisar-hf.mjs` |
+| **Vídeo narrado** (sin rostro, voz en off que manda: Short y largo con capítulos) | [video-narrado](../video-narrado/SKILL.md) | `guion-vo.txt` · puerta `revisar-guion.mjs` · `generar-vo.mjs` (frames por toma) → `metraje-NNN.ts` / `graficos-NNN.ts` / `escena3d-NNN.ts` |
+| **Canal y monetización** (nicho, idea, empaquetado, políticas, métricas; antes y después de la pieza) | [youtube-channel](../youtube-channel/SKILL.md) · [agencia-video](../agencia-video/SKILL.md) para clientes | `canales/<canal>/canal.json` · `canal.mjs` · `proyectos/NNN/publicar/paquete.json` (puerta `canal.mjs paquete`) |
 
 **No repitas** aquí lo que ya dice cada skill: cuando toca diseñar una capa, **abre su SKILL.md** y sigue sus tablas.
 

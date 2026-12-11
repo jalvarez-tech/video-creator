@@ -21,6 +21,9 @@
 export const ZONAS_ESTUDIO = [
   "sonido/",
   "proyectos/",
+  // El estado de cada canal (ideas, piezas, métricas, reglas) que escribe
+  // manuales/youtube-channel/scripts/canal.mjs: estrategia y cifras de quien lo usa.
+  "canales/",
   "remotion/src/proyectos/",
   "remotion/src/marcas/",
   "remotion/public/",
@@ -44,6 +47,7 @@ export const ZONAS_ESTUDIO = [
 /** Dentro de las zonas de arriba, esto SÍ va al producto. Prefijos o rutas exactas. */
 export const PERMITIDO_EN_ZONA = [
   "proyectos/.gitkeep",
+  "canales/.gitkeep",
   "remotion/src/proyectos/.gitkeep",
   "archivos/capturas/.gitkeep",
   "archivos/ejemplos/.gitkeep",

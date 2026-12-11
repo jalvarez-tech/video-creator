@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "slug": "ejemplo",
+  "nombre": "Canal de ejemplo",
+  "nicho": "que-pasaria-si",
+  "promesa": "Premisas imposibles explicadas con ciencia real en un minuto",
+  "publico": "adultos y adolescentes curiosos, hispanohablantes",
+  "idioma": "es",
+  "formato": "mixto",
+  "formatos": ["short-60", "largo"],
+  "plataformas": {
+    "youtube": { "duracionShort": [60, 65], "duracionLargo": [480, 900] },
+    "tiktok": { "duracionMinima": 61 }
+  },
+  "cadencia": { "largosSemana": 1, "shortsSemana": 3 },
+  "marca": "remotion/src/marcas/ejemplo.ts",
+  "voz": { "motor": "elevenlabs", "nombre": "voz de biblioteca, nunca la de una persona real sin su permiso" },
+  "topeCreditosMes": 0,
+  "paraNinos": false,
+  "creado": null,
+  "ideas": [],
+  "piezas": [],
+  "reglas": [],
+  "ypp": { "suscriptores": 0, "horas12m": 0, "vistasShorts90d": 0, "fecha": null }
+}
