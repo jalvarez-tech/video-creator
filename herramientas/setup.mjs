@@ -127,7 +127,7 @@ const VERSIONES = {
 };
 
 /** Filtros de ffmpeg que usan los scripts del repo. Un ffmpeg sin ellos no vale (el de Remotion, p. ej.). */
-const FILTROS_FFMPEG = ["anoisesrc", "afade", "volume", "loudnorm", "select", "signalstats", "scale", "overlay", "afftdn", "volumedetect"];
+const FILTROS_FFMPEG = ["anoisesrc", "afade", "volume", "loudnorm", "select", "signalstats", "scale", "overlay", "afftdn", "volumedetect", "ebur128", "blackdetect", "freezedetect", "silencedetect"];
 
 const DIR_REMOTION = desdeRaiz("remotion");
 const DIR_SFX = path.join(DIR_REMOTION, "public", "sfx");

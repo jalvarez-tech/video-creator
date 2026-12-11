@@ -39,7 +39,7 @@ import {
 } from "./comun.mjs";
 
 /** Filtros de ffmpeg que usan los scripts del repo (los mismos que exige setup.mjs). */
-const FILTROS_FFMPEG = ["anoisesrc", "afade", "volume", "loudnorm", "select", "signalstats", "scale", "overlay", "afftdn", "volumedetect"];
+const FILTROS_FFMPEG = ["anoisesrc", "afade", "volume", "loudnorm", "select", "signalstats", "scale", "overlay", "afftdn", "volumedetect", "ebur128", "blackdetect", "freezedetect", "silencedetect"];
 
 /** Frontmatter permitido en SKILL.md (lo que leen Claude Code y Codex sin quejarse). */
 const CLAVES_FRONTMATTER = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools"]);
