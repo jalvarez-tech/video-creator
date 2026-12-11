@@ -83,7 +83,7 @@ for (const n of NUMEROS) {
     console.log(g.stdout);
     mal("la puerta genérica del montaje no pasa");
   } else log.ok("puerta genérica del montaje (1080×1920)");
-  const { h, tx } = await cargaTs({ h: plan, tx: "remotion/src/proyectos/097/textos-097.ts" });
+  const { h, tx } = await cargaTs({ h: plan, tx: "remotion/src/proyectos/historias-mas/cuenta.ts" });
   const H = h[`HISTORIA_${n}`];
   const audio = h[`audio${n}`];
   const au = ejecutar("node", ["manuales/diseno-sonoro/scripts/revisar-audio.mjs", plan, "--fps", String(FPS), "--duracion", String(H.duracion)], { cwd: RAIZ });

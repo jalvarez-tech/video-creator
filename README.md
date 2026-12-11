@@ -1,6 +1,6 @@
 # 🎬 video-creator — vídeos con IA, dirigidos por skills
 
-Un sistema para que un agente de IA (**Claude Code** o **Codex**) monte vídeos de verdad en tu máquina: piezas con avatar, shorts de noticias, gráficos animados, montajes de clips y fotos. No es una app: es un **motor de vídeo programático** (Remotion), un **segundo motor en HTML** (HyperFrames) y ocho **skills** que le dicen al agente cómo se dirige una pieza —con validadores que miran el plan antes de renderizar y reglas que se aprendieron montando vídeos reales—.
+Un sistema para que un agente de IA (**Claude Code** o **Codex**) monte vídeos de verdad en tu máquina: piezas con avatar, shorts de noticias, gráficos animados, montajes de clips y fotos. No es una app: es un **motor de vídeo programático** (Remotion), un **segundo motor en HTML** (HyperFrames) y once **skills** que le dicen al agente cómo se dirige una pieza y cómo se convierte en ingresos —con validadores que miran el plan antes de renderizar y reglas que se aprendieron montando vídeos reales—.
 
 Tú hablas con el agente en español («monta el vídeo con este guion», «convierte esta noticia en un short») y él abre la skill que toca, escribe los artefactos, valida y renderiza. Tú apruebas mirando frames. Todo corre **en local**; las únicas llamadas a internet son las de los servicios que tú decidas activar con una clave.
 
@@ -107,8 +107,11 @@ Cada skill es una carpeta `manuales/<skill>/` con su `SKILL.md`; el instalador l
 | [motion-graphics](manuales/motion-graphics/SKILL.md) | Dirección de gráficos animados + la biblioteca y el catálogo (`Catalogo`) + el plan como datos | «anima este título», «un contador», «lower-third», «CTA» |
 | [diseno-sonoro](manuales/diseno-sonoro/SKILL.md) | SFX, mezcla, ducking bajo la voz, recetario por gráfico; voz y música por tramos (`audio-NNN.ts`) | siempre que haya un gráfico o un corte que sonorizar |
 | [video-noticias](manuales/video-noticias/SKILL.md) | 📰 Formato completo: noticia → short 9:16 editorial sin avatar, voz en off + 9 tomas | «monta esta noticia», «explicador», «vídeo editorial» |
-| [video-ia-viral](manuales/video-ia-viral/SKILL.md) | 🎲 Formato completo: pieza generada enteramente con IA (por el MCP de generación conectado) con la forma de los reels virales: ficha de 9 apartados, 9 plantillas, planos atados al tempo, manifiesto de generaciones y puerta | «haz un vídeo con IA de…», «reel viral», «sátira con IA», «un vídeo como este» |
+| [video-ia-viral](manuales/video-ia-viral/SKILL.md) | 🎲 Formato completo: pieza generada enteramente con IA (por el MCP de generación conectado) con la forma de los reels virales: ficha de 9 apartados, 10 plantillas (también proceso satisfactorio con reveal), planos atados al tempo, manifiesto de generaciones y puerta | «haz un vídeo con IA de…», «reel viral», «sátira con IA», «un vídeo como este» |
 | [motor-hyperframes](manuales/motor-hyperframes/SKILL.md) | 🧱 El segundo motor (HTML+GSAP), sus puertas y el puente de marca | «con hyperframes», «en HTML», «segundo motor» |
+| [video-narrado](manuales/video-narrado/SKILL.md) | 🎙️ Formato completo: vídeo sin rostro con voz en off (Short y largo con capítulos), con la puerta del texto antes de locutar | «vídeo narrado», «voz en off», «¿qué pasaría si…?», «vídeo largo para YouTube» |
+| [youtube-channel](manuales/youtube-channel/SKILL.md) | 💰 **La puerta del negocio.** Nicho, ideas, guiones, empaquetado, políticas de monetización y analítica de un canal; enruta cada nicho a su skill | «monetizar», «canal de YouTube», «nicho», «ideas virales», «revisa mi canal», «YPP» |
+| [agencia-video](manuales/agencia-video/SKILL.md) | 🤝 Vender vídeo a negocios: catálogo y coste unitario, estilo de referencia, captación, propuesta y entrega | «conseguir clientes», «agencia», «cotiza», «propuesta», «muestra gratis» |
 
 Las reglas de trabajo para el agente (artefactos antes que código, validadores antes de renderizar, dónde van las claves) están en [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md) lo importa para Claude Code.
 
@@ -158,8 +161,12 @@ video-creator/
 │   │   └── scripts/          #   generar-vo.mjs (cronometra la voz) · revisar-plan · revisar-broll · revisar-velo
 │   ├── video-ia-viral/       #   🎲 formato IA viral · plantillas.md · generacion.md (MCP) · audio.md · motor.md · artefactos/01-ficha.md · ejemplos/
 │   │   └── scripts/          #   plan-ia.mjs (nuevo · tempo · rejilla · revisar · registrar · metraje)
-│   └── motor-hyperframes/    #   🧱 segundo motor · plantilla/ (HTML + GSAP vendorizado) · contrato-hf.md · equivalencias.md
-│       └── scripts/          #   nuevo-hf · marca-a-css · revisar-hf · render-hf.mjs · instalar-skill-hf
+│   ├── motor-hyperframes/    #   🧱 segundo motor · plantilla/ (HTML + GSAP vendorizado) · contrato-hf.md · equivalencias.md
+│   │   └── scripts/          #   nuevo-hf · marca-a-css · revisar-hf · render-hf.mjs · instalar-skill-hf
+│   ├── video-narrado/        #   🎙️ formato narrado sin rostro · scripts/revisar-guion.mjs
+│   ├── youtube-channel/        #   💰 negocio: monetizacion · politicas · investigacion · guiones · empaquetado · analitica · nichos/ · plantillas/
+│   │   └── scripts/          #   canal.mjs (nuevo · idea · pieza · medir · regla · tablero · revisar · paquete · prueba)
+│   └── agencia-video/        #   🤝 servicios para negocios · propuesta.md
 ├── remotion/                 # EL MOTOR (proyecto npm; ver remotion/README.md)
 │   ├── public/               #   medios: sfx/ · fuentes/ (Inter, Quicksand, Lato, Montserrat, Playfair Display) · avatar.mp4 (relleno, lo genera setup.mjs) · lo tuyo, fuera de git
 │   └── src/
@@ -171,7 +178,8 @@ video-creator/
 │       │   ├── fuentes.ts    #     registra las fuentes empaquetadas: Inter y las de los subtítulos (render idéntico en Mac y Windows)
 │       │   └── demos/        #     plan-demo · graficos-demo · noticia-demo · camara-demo · subtitulos-demo: los planes que se copian para empezar
 │       └── proyectos/NNN/    #   TUS VÍDEOS: sus planes como datos + su composiciones.tsx (fuera de git)
-├── proyectos/NNN/            # UN PROYECTO POR CARPETA (fuera de git): artefactos/ · broll/manifiesto.json · guion-vo.txt · hf/ …
+├── proyectos/NNN/            # UN PROYECTO POR CARPETA (fuera de git): artefactos/ · broll/manifiesto.json · guion-vo.txt · hf/ · publicar/ …
+├── canales/<canal>/          # EL ESTADO DE CADA CANAL (fuera de git): canal.json con ideas, piezas, métricas y reglas
 ├── .env                      # ⛔ tus claves (plantilla: .env.example). El agente no lo lee
 └── .github/workflows/verificar.yml   # CI en macOS + Windows: instala, doctor, lint, un still, validadores, guard
 ```

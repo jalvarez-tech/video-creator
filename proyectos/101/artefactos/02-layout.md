@@ -2,7 +2,7 @@
 
 > Paso 2 de 3. Común a las cuatro historias. Anterior: [01-plan.md](01-plan.md) · Siguiente: [03-timeline.md](03-timeline.md).
 
-## 1. Capas (z-order, de atrás a delante) — `src/proyectos/101/HistoriaMAS.tsx`
+## 1. Capas (z-order, de atrás a delante) — `src/proyectos/historias-mas/HistoriaMAS.tsx`
 
 | # | Capa | Qué | Dónde |
 |---|---|---|---|

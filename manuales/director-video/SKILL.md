@@ -36,6 +36,7 @@ metadata:
 | **Cámara** del avatar (zoom / reencuadre / hacer espacio) | [camara-avatar](../camara-avatar/SKILL.md) | `camara.ts` · `CamaraVirtual.tsx` · `camara-NNN.ts` |
 | **Motion graphics** (títulos, datos, transiciones, CTA) | [motion-graphics](../motion-graphics/SKILL.md) | `motion.ts` · `theme.ts` · **biblioteca `motor/graficos/`** ([catálogo](../motion-graphics/catalogo-graficos.md)) · `graficos-NNN.ts` + `PistaGraficos` |
 | **Escenas 3D** (maqueta, producto, despiece o datos con volumen, con three.js) | [motion-graphics → escenas-3d](../motion-graphics/escenas-3d.md) | `motor/escena3d/` · `escena3d-NNN.ts` + `<Pista3D>` · hoja `hoja-3d.mjs` · render con `--gl=angle` · demo `Escena3DDemo` |
+| **Miniatura** de YouTube (1280×720: imagen dominante, 0-4 palabras, atractor, esquina libre) | [motion-graphics §8b](../motion-graphics/SKILL.md) | `motor/Miniatura.tsx` + `miniatura-youtube.ts` · `miniatura-NNN.ts` · puerta `revisar-miniatura.mjs` · demo `MiniaturaDemo` |
 | **Sonido** (SFX, mezcla, ducking) | [diseno-sonoro](../diseno-sonoro/SKILL.md) | `sound/cues.ts` · `PistaSonido.tsx` · `cues-NNN.ts` |
 | **B-roll** generado con IA | **Grok Imagine**, API directa de xAI (ver §3h; `seedance-20` es un skill externo y de pago, ver §3h) | `manuales/edicion-video/scripts/grok.py` · clips en `proyectos/NNN/broll/grok/` |
 | **B-roll de archivo** (lugares, objetos y gestos REALES) | **Pexels**, banco gratuito de uso comercial (ver §3h) | `manuales/edicion-video/scripts/bancos.py` · manifiesto en `proyectos/NNN/broll/manifiesto.json` |
@@ -47,6 +48,8 @@ metadata:
 | **Subtítulos editoriales** (trozos cortos —hasta 5 palabras, 3 en el acento— con una palabra acentuada; el modo de texto `editorial`) | edicion-video, [R30](../edicion-video/reglas.md) | `subtitulos-editoriales.ts` · `SubtitulosEditoriales.tsx` · `subtitulos-NNN.ts` (`BloqueEditorial[]`) · puerta `revisar-subtitulos.mjs … --marca <canal>.ts` · demo `SubtitulosDemo` |
 | **Voz y música** (la voz de cada toma, una locución, una música bajo la voz) | [diseno-sonoro §11](../diseno-sonoro/SKILL.md) | `sound/tramos.ts` · `PistaAudio.tsx` · `audio-NNN.ts` (`TramoAudio[]`) · puerta `revisar-audio.mjs` |
 | **Segundo motor** (HTML+GSAP, render local) | [motor-hyperframes](../motor-hyperframes/SKILL.md) · [contrato](../motor-hyperframes/contrato-hf.md) · [equivalencias](../motor-hyperframes/equivalencias.md) | `manuales/motor-hyperframes/scripts/render-hf.mjs` · `proyectos/NNN/hf/` · `nuevo-hf.mjs` · `revisar-hf.mjs` |
+| **Vídeo narrado** (sin rostro, voz en off que manda: Short y largo con capítulos) | [video-narrado](../video-narrado/SKILL.md) | `guion-vo.txt` · puerta `revisar-guion.mjs` · `generar-vo.mjs` (frames por toma) → `metraje-NNN.ts` / `graficos-NNN.ts` / `escena3d-NNN.ts` |
+| **Canal y monetización** (nicho, idea, empaquetado, políticas, métricas; antes y después de la pieza) | [youtube-channel](../youtube-channel/SKILL.md) · [agencia-video](../agencia-video/SKILL.md) para clientes | `canales/<canal>/canal.json` · `canal.mjs` · `proyectos/NNN/publicar/paquete.json` (puerta `canal.mjs paquete`) |
 
 **No repitas** aquí lo que ya dice cada skill: cuando toca diseñar una capa, **abre su SKILL.md** y sigue sus tablas.
 

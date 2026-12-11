@@ -8,8 +8,8 @@
  * respuesta de la niña (7,3-12,25 s): la pregunta de arriba la hizo ANTES otra niña (VT10), y las dos respuestas
  * contestan a lo mismo. Los nombres de VT10 (hasta 2,2 s) y de VT11 (0,6-4,4 s) quedan fuera.
  */
-import type { Historia } from "../101/historia";
-import { audioDeHistoria } from "../101/historia";
+import type { Historia } from "../historias-mas/historia";
+import { audioDeHistoria } from "../historias-mas/historia";
 import { VOCES_102 } from "./voces-102";
 
 export const HISTORIA_102: Historia = {

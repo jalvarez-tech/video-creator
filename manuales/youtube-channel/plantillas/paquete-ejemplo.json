@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "canal": "ejemplo",
+  "pieza": "P001",
+  "formato": "largo",
+  "video": "proyectos/001/finales/001-final.mp4",
+  "duracion": 642,
+  "palabraClave": "la Luna chocara",
+  "titulo": "¿Qué pasaría si la Luna chocara con la Tierra? (minuto a minuto)",
+  "titulosAlternativos": [
+    "La Luna se aleja 3,8 cm cada año… ¿y si fuera al revés?",
+    "Esto pasaría si la Luna cayera sobre la Tierra"
+  ],
+  "gancho": "Qué pasaría si la Luna chocara con la Tierra: lo contamos minuto a minuto, con lo que dice la física.",
+  "resumen": "Desde las mareas gigantes hasta el anillo de escombros: qué le pasaría al planeta si la Luna empezara a caer, según los modelos de impacto y la dinámica orbital.",
+  "capitulos": [
+    { "t": 0, "titulo": "La Luna empieza a caer" },
+    { "t": "1:10", "titulo": "Mareas de cien metros" },
+    { "t": "3:25", "titulo": "El límite de Roche" },
+    { "t": "6:40", "titulo": "El anillo de escombros" },
+    { "t": "9:05", "titulo": "Lo que quedaría" }
+  ],
+  "cta": "¿Qué otra premisa imposible quieres ver? Te leo en los comentarios.",
+  "enlaces": [
+    { "texto": "Lista: ¿Qué pasaría si…?", "url": "https://www.youtube.com/playlist?list=EJEMPLO" }
+  ],
+  "avisos": [
+    "Contiene recreaciones generadas por ordenador: no son imágenes reales."
+  ],
+  "creditos": [
+    "Vídeo de archivo: Pexels (autores en el manifiesto del proyecto).",
+    "Música: Biblioteca de audio de YouTube."
+  ],
+  "hashtags": ["#ciencia", "#espacio", "#luna"],
+  "etiquetas": ["luna", "que pasaria si", "luna choca con la tierra", "limite de roche"],
+  "comentarioFijado": "La Luna se aleja 3,8 cm cada año. ¿Qué pasaría si se fuera del todo?",
+  "miniaturas": [
+    "proyectos/001/publicar/miniatura-a.jpg",
+    "proyectos/001/publicar/miniatura-b.jpg"
+  ],
+  "listaReproduccion": "¿Qué pasaría si…?",
+  "paraNinos": false,
+  "etiquetaIA": "no-aplica",
+  "sinteticoRealista": false,
+  "contenidoPagado": false,
+  "idioma": "es"
+}

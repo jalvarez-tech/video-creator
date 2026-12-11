@@ -1,6 +1,6 @@
 import { Composition } from "remotion";
-import { ALTO, ANCHO, FPS_HISTORIAS } from "../101/historia";
-import { HistoriaMAS } from "../101/HistoriaMAS";
+import { ALTO, ANCHO, FPS_HISTORIAS } from "../historias-mas/historia";
+import { HistoriaMAS } from "../historias-mas/HistoriaMAS";
 import { HISTORIA_105, audio105 } from "./historia-105";
 
 const Historia105: React.FC = () => <HistoriaMAS h={HISTORIA_105} audio={audio105} />;

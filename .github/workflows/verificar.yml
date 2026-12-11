@@ -90,6 +90,21 @@ jobs:
       - name: Validador del plan de vídeo IA (ejemplo)
         run: node manuales/video-ia-viral/scripts/plan-ia.mjs revisar
 
+      # Las puertas del negocio se comprueban a sí mismas en una carpeta temporal:
+      # estados y puertas humanas, anti-repetición, reglas con n ≥ 2, CSV de Studio,
+      # límites del paquete de YouTube y la estimación del guion narrado.
+      - name: Autoprueba del canal (canal.mjs)
+        run: node manuales/youtube-channel/scripts/canal.mjs prueba
+
+      - name: Autoprueba de la puerta del guion narrado
+        run: node manuales/video-narrado/scripts/revisar-guion.mjs prueba
+
+      # Genera con ffmpeg -f lavfi un clip bueno y uno con negro, imagen
+      # congelada, fps variable y audio flojo, y comprueba que la puerta del
+      # vídeo final distingue uno de otro (y que el CLI sale con 0 y con 1).
+      - name: Autoprueba de la puerta del vídeo final
+        run: node manuales/edicion-video/scripts/revisar-final.mjs prueba
+
       # El guard del producto. En un checkout del PRODUCTO comprueba rutas y
       # cadenas; si este workflow corre en el ESTUDIO (donde sonido/ y los
       # proyectos están trackeados a propósito) solo comprueba las cadenas,

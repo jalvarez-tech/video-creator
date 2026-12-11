@@ -1,8 +1,8 @@
 /**
  * EL AUDIO DEL 106 — las voces de las niñas y «Yeshua» (Versión Piano), por tramos. Sin voz en off.
  *
- * LA MISMA MEZCLA QUE EL 105 (aprobada y exportada el 2026-11-23; la receta de `remotion/src/proyectos/101/historia.ts`,
- * copiada y no importada: un proyecto no importa de otro):
+ * LA MISMA MEZCLA QUE EL 105 (aprobada y exportada el 2026-11-23; la receta de
+ * `remotion/src/proyectos/historias-mas/historia.ts`, copiada y no importada: un proyecto no importa de otro):
  *   · cada frase con su WAV tal cual y UNA ganancia que lleva su ventana de voz a −23 LUFS (`VOCES_106`, medido por
  *     `proyectos/106/herramientas/medir-voces.mjs`), con el tope de +6 dB de la puerta de audio;
  *   · la música, UNA pista de corrido desde 276,79 s: sola a −25 LUFS, bajo una voz a −34 (11 LU por debajo), desde donde

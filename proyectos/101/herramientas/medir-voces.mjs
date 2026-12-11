@@ -78,7 +78,7 @@ const ts = `/**
  * (LUFS integrados de su ventana de voz, \`limites-voz.py --margen 12\`). \`historia.ts\` iguala con esto.
  * Música medida: ${m.I} LUFS.
  */
-import type { VocesMedidas } from "../101/historia";
+import type { VocesMedidas } from "../historias-mas/historia";
 
 export const VOCES_${n}: VocesMedidas = ${JSON.stringify(voces, null, 2)};
 `;

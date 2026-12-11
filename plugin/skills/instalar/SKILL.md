@@ -1,7 +1,7 @@
 ---
 name: instalar
 description: >-
-  Instala o actualiza un ESTUDIO de video-creator (motor Remotion + 8 skills de
+  Instala o actualiza un ESTUDIO de video-creator (motor Remotion + 11 skills de
   dirección de vídeo) en la máquina del usuario, en macOS o Windows, sin permisos
   de administrador: descarga el repo, ejecuta el instalador, pasa el doctor y deja
   a la persona lista para su primer vídeo. Úsala cuando alguien diga «instala
