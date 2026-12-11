@@ -28,7 +28,7 @@ metadata:
 > **Principio maestro.** El **DISEÑO** decide *qué* se ve · la **ANIMACIÓN** decide *cuándo y cómo* aparece · el **SONIDO** decide *qué se siente* · la **NARRATIVA** decide *por qué* existe cada elemento.
 > No añadas una animación porque hay un corte, un texto o un dato. Antes de añadir cualquier recurso responde: **¿qué función narrativa cumple? ¿cuál es el frame más importante? ¿la escena mejora de verdad con esto?** Si no hay respuesta clara, no lo pongas. **Ante la duda, simplifica.**
 
-**Cuándo se usa (disparadores):** "motion graphics", "animación", "animar", "gráfico en pantalla", "título", "lower third", "contador", "transición", "logo reveal", "spring", "easing", "timing", "coreografía", "cinético", "subrayar", "subrayado", "rodear una palabra", "flecha", "partículas", "confeti", "3D", "motion 3D", "three.js", "maqueta 3D", "vista explotada", "voltear tarjeta", "glitch", "gráfica de barras", "catálogo de gráficos", "qué gráficos tengo". Si la instrucción no nombra otro motor, es este skill (Remotion); solo «con heygen», «con hyperframes», «en HTML» o «en el segundo motor» mandan a `heygen-motion-graphics` (el recetario) y `motor-hyperframes` (el contrato, las puertas y la marca).
+**Cuándo se usa (disparadores):** "motion graphics", "animación", "animar", "gráfico en pantalla", "título", "lower third", "contador", "transición", "logo reveal", "spring", "easing", "timing", "coreografía", "cinético", "subrayar", "subrayado", "rodear una palabra", "flecha", "partículas", "confeti", "3D", "motion 3D", "three.js", "maqueta 3D", "vista explotada", "voltear tarjeta", "glitch", "gráfica de barras", "catálogo de gráficos", "qué gráficos tengo", "miniatura", "miniatura de YouTube", "thumbnail". Si la instrucción no nombra otro motor, es este skill (Remotion); solo «con heygen», «con hyperframes», «en HTML» o «en el segundo motor» mandan a `heygen-motion-graphics` (el recetario) y `motor-hyperframes` (el contrato, las puertas y la marca).
 
 Motor: `remotion/src/motor/` — tokens en `remotion/src/motor/motion.ts` · tema de las plantillas en `remotion/src/motor/theme.ts` · formatos en `remotion/src/motor/presets.ts` · ejemplos de referencia del producto: `remotion/src/motor/demos/GraficosDemo.tsx` + `remotion/src/motor/demos/graficos-demo.ts` (plan de 5 tomas · 9:16 · 25 fps · 300 f, el repertorio corto sobre un avatar), `remotion/src/motor/demos/PlanDemo.tsx` + `remotion/src/motor/demos/plan-demo.ts` (la gramática entera: cuatro moldes, tres ejes, piel, envolturas y `tras()`) y la comp `Catalogo` (cada pieza animándose con su ficha). Los tres se abren en el Studio (`npm run dev` en `remotion/`).
 
@@ -176,6 +176,51 @@ Reglas: máx. **2 familias** y **3 pesos** · destaca **una sola** palabra por b
 | Feed 1:1 | `FeedCuadrado` · 30 | 8 % | 83 % | banda; centrado |
 
 Elige **una** alineación dominante (izq/centro/der). Profundidad = tamaño · contraste · blur · sombra · superposición · parallax (los cercanos se mueven algo más rápido que los lejanos).
+
+---
+
+## 8b. La miniatura de YouTube (`motor/Miniatura.tsx`)
+
+Una pieza **estática** de 1280×720 que se escribe como DATOS, igual que un plan de gráficos: `miniatura-NNN.ts` (un `PlanMiniatura`) → `<Miniatura>`, con la **marca por props** (pone la letra, las tintas y el negro del velo y del contorno). Los tipos, la maquetación y el validador `revisaMiniatura()` viven en `remotion/src/motor/miniatura-youtube.ts` (datos puros, se leen con `node`); el pintor y el validador usan la misma `maquetaMiniatura()`, así que lo que se mide es lo que se pinta. **Demo:** la composición `MiniaturaDemo` (`remotion/src/motor/demos/miniatura-demo.ts`, marca de ejemplo, fondo = el fotograma 276 de `Escena3DDemo` sin texto). Ya no se escribe una `MiniaturaNNN` a mano: se registra esta pieza con el plan del proyecto.
+
+| Regla (las de los canales que funcionan) | Cómo la cumple la pieza | Qué avisa `revisaMiniatura()` |
+|---|---|---|
+| **Una imagen dominante** | `fondo: { imagen }` o `{ video, segundo }` (rutas de `remotion/public/`) con `encuadre: { x, y, zoom }`: el zoom se ancla en ese punto, el sujeto no se sale | M1 · sin fondo; zoom fuera de 1-2,5 |
+| **0-4 palabras**, una que se queda | `palabras` + `acento` (índice). Se maqueta sola: 1-3 líneas al cuerpo más grande que cabe en la mitad del ancho (y, entre dos casi iguales, la de menos líneas) | M2 · más de 4; varias sin acento |
+| **Legible a 168×94** | cuerpo mínimo 104 px (la mayúscula queda en 10 px en la lista de sugeridos); contorno de 0,075 em **por fuera** de la letra | M3 · no cabe a 104 px |
+| **Esquina inferior derecha libre** | reserva de 320×170 (la píldora de la duración a 168×94); la zona del texto no llega a ella | M4 · el texto o el atractor la pisan |
+| **Un atractor solo si une dos cosas** | `atractor: { tipo: "flecha", de, a, curvatura? }` o `{ tipo: "circulo", de, a, radio }` (óvalo de rotulador en `a` y trazo desde `de`), con contorno oscuro | M5 · extremos a < 200 px; fuera del lienzo; radio fuera de 40-260 |
+| **Cálidos saturados contra oscuros** | `tinta` de la palabra y del atractor: `resalte` (por defecto), `acento` o `acentoChip` de la marca; `caja: true` la pone sobre un bloque de esa tinta | M6 · tinta no cálida o < 4,5:1 contra el negro de la marca |
+| **Contorno o velo** | `contorno` (sí por defecto) · `velo: 0.55` con `veloForma: "lado"` (degradado desde el texto: la imagen sigue viva) o `"completo"` | M7 · sin los dos; velo fuera de 35-75 % |
+
+```ts
+// remotion/src/proyectos/NNN/miniatura-NNN.ts
+import type { PlanMiniatura } from "../../motor/miniatura-youtube";
+
+export const miniaturaNNN: PlanMiniatura = {
+  fondo: { imagen: "NNN/miniatura-fondo.png", encuadre: { x: 0.86, y: 0.55, zoom: 1.12 } },
+  palabras: ["Esto", "es", "código"],
+  acento: 2,
+  velo: 0.55,
+  atractor: { tipo: "flecha", de: [712, 468], a: [935, 330], curvatura: 0.32 },
+};
+
+// remotion/src/proyectos/NNN/composiciones.tsx
+<Composition id="MiniaturaNNN" component={Miniatura} {...FORMATO_MINIATURA}
+  defaultProps={{ marca: MI_CANAL, ...miniaturaNNN }} />
+```
+
+**Flujo de un proyecto** (uno por línea, desde la raíz salvo donde dice `remotion/`):
+1. **Fondo:** el fotograma más fuerte del vídeo **renderizado sin la capa de subtítulos** (se apaga en la composición, nunca se borra texto después) — en `remotion/`, `npx remotion still src/index.ts <CompNNN> out/fondo-NNN.png --frame=<f>` (con `--gl=angle` si es 3D o lleva `color` por plano) — y se copia a `remotion/public/NNN/`. O una imagen generada para la miniatura, registrada en su manifiesto.
+2. **Puerta:** `node manuales/motion-graphics/scripts/revisar-miniatura.mjs remotion/src/proyectos/NNN/miniatura-NNN.ts --marca remotion/src/marcas/<canal>.ts`. Con `--tabla` dice dónde cae cada línea: de ahí salen el `de` y el `a` del atractor. Sale con 1 si hay avisos.
+3. **Still y su versión pequeña**, y se enseñan las dos: en `remotion/`, `npx remotion still src/index.ts MiniaturaNNN out/miniatura-NNN.png` y `ffmpeg -i out/miniatura-NNN.png -vf scale=168:94:flags=area out/miniatura-NNN-168.png`. YouTube pide ≤ 2 MB: si el PNG pasa, `--image-format=jpeg --jpeg-quality=92` (la demo: 1,05 MB en PNG, 142 KB en JPG).
+4. **Variantes:** tres composiciones con el mismo plan y UNA cosa cambiada (`{ ...miniaturaNNN, palabras: [...] }`), para *Probar y comparar*.
+
+Lo que hay que saber:
+- **Identidad:** el mismo `lado`, la misma `altura` y la misma `tinta` en todas las miniaturas de un canal. La letra es la voz del canal (`letraDe(marca, "miniatura")`, a peso 800); un canal puede pedir otra con `letraPorCapa.miniatura`, **midiéndola antes** con `generar-avances.mjs`, porque la maqueta y M3 se calculan con su tabla.
+- Se registra como `<Composition>` de **un frame a 30 fps** (`FORMATO_MINIATURA`) y no como `<Still>`: un `Still` va a 1 fps y el fotograma de un fondo de vídeo solo se podría elegir por segundos enteros.
+- La pieza no se anima ni lee el frame; el texto va en mayúsculas salvo `mayusculas: false`. `lineas` fuerza 1-3 líneas.
+- **Lo que el validador no ve** porque no está en el plan: si la imagen domina de verdad, si el sujeto se separa del fondo y si la miniatura promete lo que el vídeo da. Eso se juzga en el still y a 168×94.
 
 ---
 

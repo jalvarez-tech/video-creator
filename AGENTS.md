@@ -73,7 +73,7 @@ Cada skill vive en `manuales/<skill>/SKILL.md` y se carga desde `.claude/skills/
 
 Cómo se invocan: en Claude Code, `/director-video`; en Codex, `$director-video`; o de forma implícita por la petición. Cuando una capa toca, **abre su SKILL.md y sigue sus tablas** en vez de improvisar.
 
-Para ver lo que ya existe antes de inventar: los planes de `remotion/src/motor/demos/` (`plan-demo.ts`, `graficos-demo.ts`, `noticia-demo.ts`, `camara-demo.ts`, `subtitulos-demo.ts`, `escena3d-demo.ts`) y las composiciones del producto en `remotion/src/Root.tsx` (`Prueba`, `TutorialYT`, `VerticalSocial`, `FeedCuadrado`, `Avatar16x9`, `DemoCamara`, `Catalogo`, `GraficosDemo`, `PlanDemo`, `NoticiaDemo`, `SubtitulosDemo`, `Escena3DDemo`, `Escena3DDemoVertical`). Copiar de una demo es mejor que empezar de cero.
+Para ver lo que ya existe antes de inventar: los planes de `remotion/src/motor/demos/` (`plan-demo.ts`, `graficos-demo.ts`, `noticia-demo.ts`, `camara-demo.ts`, `subtitulos-demo.ts`, `escena3d-demo.ts`, `miniatura-demo.ts`) y las composiciones del producto en `remotion/src/Root.tsx` (`Prueba`, `TutorialYT`, `VerticalSocial`, `FeedCuadrado`, `Avatar16x9`, `DemoCamara`, `Catalogo`, `GraficosDemo`, `PlanDemo`, `NoticiaDemo`, `SubtitulosDemo`, `Escena3DDemo`, `Escena3DDemoVertical`, `MiniaturaDemo`). Copiar de una demo es mejor que empezar de cero.
 
 ## 5. Reglas de trabajo
 
@@ -87,6 +87,7 @@ Para ver lo que ya existe antes de inventar: los planes de `remotion/src/motor/d
    - voz y música por tramos: `node manuales/diseno-sonoro/scripts/revisar-audio.mjs <audio-NNN.ts> --fps <fps> --duracion <frames>`;
    - HyperFrames: `node manuales/motor-hyperframes/scripts/revisar-hf.mjs NNN`;
    - escena 3D: el motor comprueba solo, al cargar, que `pintar(t)` es determinista (si no, el render para con el motivo); después la hoja de momentos con `node manuales/motion-graphics/scripts/hoja-3d.mjs <Comp> --escena <escena3d-NNN.ts>` y su puntuación (`manuales/motion-graphics/escenas-3d.md` §4);
+   - miniatura de YouTube: `node manuales/motion-graphics/scripts/revisar-miniatura.mjs <miniatura-NNN.ts> --marca remotion/src/marcas/<canal>.ts` y, tras el still, su versión a 168×94 (`manuales/motion-graphics/SKILL.md` §8b);
    - motor y marca: `node manuales/motion-graphics/scripts/revisar-marca.mjs` y `node manuales/motion-graphics/scripts/revisar-catalogo.mjs`.
    Después **un fotograma** (`npx remotion still …`), luego una prueba a 720p y solo al final el render final. Enseña frames y espera la respuesta del usuario: no exportes a ciegas.
 3. **Nunca se edita desde Descargas** ni desde un archivo suelto. Lo que el usuario entrega se copia a `proyectos/NNN/` (original, avatar, b-roll, voz), y lo que Remotion tiene que ver, a `remotion/public/` con un nombre que lleve el número del proyecto. Antes de contar un solo frame, `ffprobe`: resolución, fps, rotación y audio reales.
@@ -127,6 +128,7 @@ Los scripts corren igual en los dos sistemas si se invocan así, **desde la raí
 | Render de prueba a 720p | `cd remotion` · `npx remotion render src/index.ts <Comp> out/<comp>-720p.mp4 --scale=0.5` |
 | Escena 3D: hoja de momentos y prueba | `node manuales/motion-graphics/scripts/hoja-3d.mjs <Comp> --escena <escena3d-NNN.ts>` · `cd remotion` · `npx remotion render src/index.ts <Comp> out/<comp>-prueba.mp4 --gl=angle --scale=0.5` (siempre con `--gl=angle`) |
 | Pieza con `color` por plano (R32) | `cd remotion` · `npx remotion render src/index.ts <Comp> out/<comp>.mp4 --scale=1 --gl=angle --crf=10` y, para la prueba, reducir con ffmpeg a 540×960 (`scale=540:960:flags=lanczos`): a `--scale=0.5` el camino con efectos sale aliasado |
+| Miniatura de YouTube (1280×720) | `node manuales/motion-graphics/scripts/revisar-miniatura.mjs <miniatura-NNN.ts> --marca remotion/src/marcas/<canal>.ts` · `cd remotion` · `npx remotion still src/index.ts MiniaturaNNN out/miniatura-NNN.png` · `ffmpeg -i out/miniatura-NNN.png -vf scale=168:94:flags=area out/miniatura-NNN-168.png` |
 | Artefactos de un proyecto | `node manuales/director-video/scripts/artefactos.mjs NNN` |
 | Transcribir | `node manuales/edicion-video/scripts/transcribir.mjs <entrada> [salida.json] [idioma]` (con `--palabras`, tiempos por palabra) |
 | Subtítulos editoriales desde el guion marcado | `node manuales/edicion-video/scripts/trozos-editoriales.mjs <guion.txt> <palabras.json>` · `revisar-subtitulos.mjs <subtitulos-NNN.ts> --marca remotion/src/marcas/<canal>.ts` |
