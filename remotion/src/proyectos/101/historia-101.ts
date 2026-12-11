@@ -6,8 +6,8 @@
  * Datos puros: la puerta (`proyectos/101/revisar-historias.mjs 101`) y `medir-voces.mjs` lo cargan con node.
  * `desde` en SEGUNDOS de la fuente normalizada (`remotion/public/mas-101/`); `en` y `dur` en frames de la comp (30 fps).
  */
-import { audioDeHistoria } from "./historia";
-import type { Historia } from "./historia";
+import { audioDeHistoria } from "../historias-mas/historia";
+import type { Historia } from "../historias-mas/historia";
 import { VOCES_101 } from "./voces-101";
 
 const DUR_TOMA = 444;

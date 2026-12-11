@@ -17,8 +17,8 @@
  * Los horizontales van en la franja 9:16 de quien HABLA (`proyectos/101/normalizar.mjs`: hz04a/b/c…); los verticales,
  * enteros. Los cortes caen en valles de energía medidos (tramos de 40 ms, 2026-11-23).
  */
-import type { Historia } from "../101/historia";
-import { audioDeHistoria } from "../101/historia";
+import type { Historia } from "../historias-mas/historia";
+import { audioDeHistoria } from "../historias-mas/historia";
 import { VOCES_105 } from "./voces-105";
 
 const DJI = 1000 / 1001;

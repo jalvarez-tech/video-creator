@@ -9,8 +9,8 @@
  * DELICADO (097 §7): «la Nuestra» (nombre de la casa) y «donde yo vivo» dicen que vive allí: MAS tiene que aprobarlo
  * antes de publicar. Lo que se ve de su recorrido no enseña camas, ni el espejo, ni la matrícula (4,8-6,4 s).
  */
-import type { Historia } from "../101/historia";
-import { audioDeHistoria } from "../101/historia";
+import type { Historia } from "../historias-mas/historia";
+import { audioDeHistoria } from "../historias-mas/historia";
 import { VOCES_104 } from "./voces-104";
 
 const DJI = 1000 / 1001;

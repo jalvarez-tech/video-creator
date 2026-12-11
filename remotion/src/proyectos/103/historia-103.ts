@@ -6,8 +6,8 @@
  * Los horizontales van en su franja 9:16 del 4K (la que habla al centro; `proyectos/101/normalizar.mjs`). El nombre de
  * HZ18 (su nombre, 0,9-4,0 s) queda fuera: su frase entra en «…quiero una pista».
  */
-import type { Historia } from "../101/historia";
-import { audioDeHistoria } from "../101/historia";
+import type { Historia } from "../historias-mas/historia";
+import { audioDeHistoria } from "../historias-mas/historia";
 import { VOCES_103 } from "./voces-103";
 
 export const HISTORIA_103: Historia = {

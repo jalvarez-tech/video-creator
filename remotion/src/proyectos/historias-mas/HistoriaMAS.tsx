@@ -4,9 +4,9 @@ import { PistaMetraje } from "../../motor/metraje";
 import type { LookMetraje } from "../../motor/metraje";
 import { PistaAudio } from "../../motor/sound/PistaAudio";
 import type { TramoAudio } from "../../motor/sound/tramos";
-import { C } from "../097/piezas-097";
+import { C } from "./piezas-papel";
 import type { Historia } from "./historia";
-import { CierreV, KickerV, TiraV } from "./piezas-101";
+import { CierreV, KickerV, TiraV } from "./piezas-historias";
 
 /**
  * UNA HISTORIA VERTICAL DE MAS (101-104): el componente que comparten las cuatro; cada una le pasa sus datos
